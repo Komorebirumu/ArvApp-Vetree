@@ -1787,16 +1787,16 @@
 
         // SIDA 1: EXAKT VETREE ORIGINALBLANKETT (A4 LIGGANDE)
         const page1 =
-          '<div class="vetree-sheet vetree-page-1" style="font-size:6.8pt;line-height:1.18;">' +
+          '<div class="vetree-sheet vetree-page-1" style="font-size:8pt;line-height:1.24;">' +
             '<div>' +
               '<div style="text-align:center;margin-bottom:3px;">' +
                 '<div style="font-size:10.5pt;font-weight:800;letter-spacing:0.2px;">Blankett Fältövning Inventering av Skyddsvärda träd</div>' +
               '</div>' +
 
               // Två huvudkolumner
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;">' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;min-height:174mm;">' +
                 // VÄNSTER KOLUMN (4-10)
-                '<div style="border-right:1px solid #999;padding-right:8px;display:flex;flex-direction:column;gap:3.5px;">' +
+                '<div style="border-right:1px solid #999;padding-right:8px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;">' +
                   '<div style="border:1px solid #000;padding:3px 5px;">' +
                     '<div style="display:flex;border-bottom:1px dotted #666;padding-bottom:1px;margin-bottom:1px;"><strong style="width:95px;">Namn:</strong><span>' + escapeHtml(data.name) + '</span></div>' +
                     '<div style="display:flex;border-bottom:1px dotted #666;padding-bottom:1px;margin-bottom:1px;"><strong style="width:95px;">1 DATUM:</strong><span>' + escapeHtml(data.date) + '</span></div>' +
@@ -1810,44 +1810,44 @@
                   '<div>' +
                     '<div style="font-weight:800;font-size:7pt;">UPPGIFTER OM TRÄD OCH VÄXTMILJÖ</div>' +
                     '<div style="font-weight:700;">4 VAR VÄXER TRÄDET?</div>' +
-                    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px 2px;font-size:6.3pt;">' +
+                    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px 2px;font-size:7pt;">' +
                       MILJO_OPTIONS.map(function (o) { return boxMark(data.q4_miljo.indexOf(o) !== -1, o); }).join('') +
                     '</div>' +
-                    '<div style="font-size:6.3pt;margin-top:1px;">Annat: <span style="border-bottom:1px solid #000;display:inline-block;min-width:120px;">' + escapeHtml(data.q4_annat) + '</span></div>' +
+                    '<div style="font-size:7pt;margin-top:1px;">Annat: <span style="border-bottom:1px solid #000;display:inline-block;min-width:120px;">' + escapeHtml(data.q4_annat) + '</span></div>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">5 TRÄDSLAG</div>' +
-                    '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px 2px;font-size:6.3pt;">' +
+                    '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px 2px;font-size:7pt;">' +
                       TRADSLAG_OPTIONS.map(function (o) { return boxMark(data.q5_tradslag === o, o); }).join('') +
                     '</div>' +
-                    '<div style="font-size:6.3pt;margin-top:1px;">Annat: <span style="border-bottom:1px solid #000;display:inline-block;min-width:120px;">' + escapeHtml(data.q5_annat) + '</span></div>' +
+                    '<div style="font-size:7pt;margin-top:1px;">Annat: <span style="border-bottom:1px solid #000;display:inline-block;min-width:120px;">' + escapeHtml(data.q5_annat) + '</span></div>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">6 STAMOMKRETS 1,3 m OVAN MARK</div>' +
-                    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px 2px;font-size:6.3pt;">' +
+                    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px 2px;font-size:7pt;">' +
                       OMKRETS_OPTIONS.map(function (o) { return boxMark(data.q6_omkrets === o, o); }).join('') +
                     '</div>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">7 TRÄDFORM</div>' +
-                    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px 2px;font-size:6.3pt;">' +
+                    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px 2px;font-size:7pt;">' +
                       TRADFORM_OPTIONS.map(function (o) { return boxMark(data.q7_tradform === o, o); }).join('') +
                     '</div>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">8 STÅENDE/LIGGANDE</div>' +
-                    '<div style="display:flex;flex-wrap:wrap;gap:4px;font-size:6.3pt;">' +
+                    '<div style="display:flex;flex-wrap:wrap;gap:4px;font-size:7pt;">' +
                       STALLNING_OPTIONS.map(function (o) { return boxMark(data.q8_stallning === o, o); }).join('') +
                     '</div>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">9 LEVANDE/DÖD</div>' +
-                    '<div style="display:flex;gap:8px;font-size:6.3pt;">' +
+                    '<div style="display:flex;gap:8px;font-size:7pt;">' +
                       VITALITET_OPTIONS.map(function (o) { return boxMark(data.q9_vitalitet === o, o); }).join('') +
                     '</div>' +
                   '</div>' +
@@ -1855,7 +1855,7 @@
                   '<div>' +
                     '<div style="display:flex;justify-content:space-between;align-items:center;">' +
                       '<span style="font-weight:700;">10 STAMHÅLIGHET</span>' +
-                      '<span style="font-size:6.3pt;">Finns håligheter i stammen? ' +
+                      '<span style="font-size:7pt;">Finns håligheter i stammen? ' +
                         HAL_FINNS_OPTIONS.map(function (o) { return boxMark(data.q10_halfinns === o, o); }).join('') +
                       '</span>' +
                     '</div>' +
@@ -1866,32 +1866,32 @@
                 '</div>' +
 
                 // HÖGER KOLUMN (11-20 + SIDFOT)
-                '<div style="display:flex;flex-direction:column;gap:3.5px;">' +
+                '<div style="display:flex;flex-direction:column;justify-content:space-between;gap:5px;">' +
                   '<div style="display:flex;justify-content:space-between;"><span><strong>11 GRENHÅL</strong> Finns hål större än 5 cm i grenarna?</span><span>' + jaNejHtml(data.q11_grenhal) + '</span></div>' +
                   '<div style="display:flex;justify-content:space-between;"><span><strong>12 DÖD VED I KRONAN</strong> Finns gott om död ved i kronan?</span><span>' + jaNejHtml(data.q12_dodkrona) + '</span></div>' +
                   '<div style="display:flex;justify-content:space-between;"><span><strong>13 LIGGANDE DÖD VED</strong> Finns gott om liggande död ved på marken?</span><span>' + jaNejHtml(data.q13_dodmark) + '</span></div>' +
                   '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px;">' +
-                    '<span style="font-size:6.2pt;"><strong>14 FLÄKSKADOR/PARASITER/KÅD- &amp; SAVFLÖDEN/VATTENFYLLDA HÅLOR</strong><br>Finns fläkskador, inskärning, kådutslag, savflöden eller vattenfyllda hålor?</span>' +
+                    '<span style="font-size:7pt;"><strong>14 FLÄKSKADOR/PARASITER/KÅD- &amp; SAVFLÖDEN/VATTENFYLLDA HÅLOR</strong><br>Finns fläkskador, inskärning, kådutslag, savflöden eller vattenfyllda hålor?</span>' +
                     '<span style="white-space:nowrap;">' + jaNejHtml(data.q14_skador) + '</span>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">15 RÖTA</div>' +
-                    '<div style="display:flex;justify-content:space-between;font-size:6.3pt;"><span>Finns vitröta på trädet?</span><span>' + jaNejHtml(data.q15_vitrota) + '</span></div>' +
-                    '<div style="display:flex;justify-content:space-between;font-size:6.3pt;"><span>Finns brunröta på trädet?</span><span>' + jaNejHtml(data.q15_brunrota) + '</span></div>' +
-                    '<div style="display:flex;justify-content:space-between;font-size:6.3pt;"><span>Finns det mulm i trädet?</span><span>' + jaNejHtml(data.q15_mulm) + '</span></div>' +
+                    '<div style="display:flex;justify-content:space-between;font-size:7pt;"><span>Finns vitröta på trädet?</span><span>' + jaNejHtml(data.q15_vitrota) + '</span></div>' +
+                    '<div style="display:flex;justify-content:space-between;font-size:7pt;"><span>Finns brunröta på trädet?</span><span>' + jaNejHtml(data.q15_brunrota) + '</span></div>' +
+                    '<div style="display:flex;justify-content:space-between;font-size:7pt;"><span>Finns det mulm i trädet?</span><span>' + jaNejHtml(data.q15_mulm) + '</span></div>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">16 PÅVÄXT PÅ TRÄDET?</div>' +
-                    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px 2px;font-size:6.2pt;">' +
+                    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px 2px;font-size:7pt;">' +
                       PAVAXT_OPTIONS.map(function (o) { return boxMark(data.q16_pavaxt.indexOf(o) !== -1, o); }).join('') +
                     '</div>' +
                   '</div>' +
 
                   '<div>' +
                     '<div style="font-weight:700;">17 FAUNAINDIKATIONER?</div>' +
-                    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px 2px;font-size:6.2pt;">' +
+                    '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px 2px;font-size:7pt;">' +
                       FAUNA_OPTIONS.map(function (o) { return boxMark(data.q17_fauna.indexOf(o) !== -1, o); }).join('') +
                     '</div>' +
                   '</div>' +
@@ -1900,25 +1900,25 @@
                     '<div style="font-weight:800;font-size:7pt;">ÖVRIG INFORMATION</div>' +
 
                     '<div style="margin-top:1.5px;">' +
-                      '<div style="font-weight:700;font-size:6.3pt;">18 Beskriv trädets habitatsvärden i generella termer:</div>' +
-                      '<div style="border-bottom:1px solid #000;min-height:11px;font-size:6.3pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q18_text) + '</div>' +
-                      '<div style="display:flex;justify-content:space-between;font-size:6pt;margin-top:1px;"><span>Klassificering:</span><span>' +
+                      '<div style="font-weight:700;font-size:7pt;">18 Beskriv trädets habitatsvärden i generella termer:</div>' +
+                      '<div style="border-bottom:1px solid #000;min-height:15px;font-size:7pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q18_text) + '</div>' +
+                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Klassificering:</span><span>' +
                         SCALE_OPTIONS.map(function (s) { return boxMark(data.q18_klass === s, s); }).join('') +
                       '</span></div>' +
                     '</div>' +
 
                     '<div style="margin-top:2px;">' +
-                      '<div style="font-weight:700;font-size:6.3pt;">19 Finns höga landskapliga värden kopplade till trädet? I så fall vilka?</div>' +
-                      '<div style="border-bottom:1px solid #000;min-height:11px;font-size:6.3pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q19_text) + '</div>' +
-                      '<div style="display:flex;justify-content:space-between;font-size:6pt;margin-top:1px;"><span>Klassificering:</span><span>' +
+                      '<div style="font-weight:700;font-size:7pt;">19 Finns höga landskapliga värden kopplade till trädet? I så fall vilka?</div>' +
+                      '<div style="border-bottom:1px solid #000;min-height:15px;font-size:7pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q19_text) + '</div>' +
+                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Klassificering:</span><span>' +
                         SCALE_OPTIONS.map(function (s) { return boxMark(data.q19_klass === s, s); }).join('') +
                       '</span></div>' +
                     '</div>' +
 
                     '<div style="margin-top:2px;">' +
-                      '<div style="font-weight:700;font-size:6.3pt;">20 Vilka faktorer, om sådana finns, utgör ett hot mot trädet?</div>' +
-                      '<div style="border-bottom:1px solid #000;min-height:11px;font-size:6.3pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q20_text) + '</div>' +
-                      '<div style="display:flex;justify-content:space-between;font-size:6pt;margin-top:1px;"><span>Klassificering:</span><span>' +
+                      '<div style="font-weight:700;font-size:7pt;">20 Vilka faktorer, om sådana finns, utgör ett hot mot trädet?</div>' +
+                      '<div style="border-bottom:1px solid #000;min-height:15px;font-size:7pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q20_text) + '</div>' +
+                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Klassificering:</span><span>' +
                         SCALE_OPTIONS.map(function (s) { return boxMark(data.q20_klass === s, s); }).join('') +
                       '</span></div>' +
                     '</div>' +
@@ -1928,7 +1928,7 @@
             '</div>' +
 
             // Sidfot med erkännandetext och vektorlogotyper
-            '<div style="border-top:1px solid #666;padding-top:3px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:5.6pt;color:#333;">' +
+            '<div style="border-top:1px solid #666;padding-top:3px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:6pt;color:#333;">' +
               '<div style="max-width:58%;">' +
                 'Bearbetad efter original framtagen av Neville Fay, Treework Environmental Consultants i samarbete med The Ancient Tree Forum. Svensk bearbetning av Svenska Trädföreningen inom EU-projektet VETree.' +
               '</div>' +
