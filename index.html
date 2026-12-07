@@ -1772,10 +1772,10 @@
           : (c.wgs_lat ? 'WGS84: ' + c.wgs_lat + ', ' + c.wgs_lon : '–');
 
         const stageSvgs = [
-          { n: '1', svg: '<svg viewBox="0 0 100 120" style="width:28px;height:34px;display:block;margin:0 auto;"><path d="M26 112 C27 78 29 52 20 22 L38 34 L50 14 L62 34 L80 22 C71 52 73 78 74 112 Z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M46 60 Q50 56 54 60 Q50 65 46 60 Z" fill="#888" stroke="#000" stroke-width="2"/></svg>' },
-          { n: '2', svg: '<svg viewBox="0 0 100 120" style="width:28px;height:34px;display:block;margin:0 auto;"><path d="M26 112 C27 78 29 52 20 22 L38 34 L50 14 L62 34 L80 22 C71 52 73 78 74 112 Z" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="50" cy="68" rx="9" ry="13" fill="#000"/></svg>' },
-          { n: '3', svg: '<svg viewBox="0 0 100 120" style="width:28px;height:34px;display:block;margin:0 auto;"><path d="M26 112 C27 78 29 52 20 22 L38 34 L50 14 L62 34 L80 22 C71 52 73 78 74 112 Z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M39 98 C37 70 39 46 50 46 C61 46 63 70 61 98 Z" fill="#000"/></svg>' },
-          { n: '4', svg: '<svg viewBox="0 0 100 120" style="width:28px;height:34px;display:block;margin:0 auto;"><path d="M22 112 C24 76 28 50 20 22 L36 32 L42 20 C37 52 34 80 34 112 Z" fill="#ddd" stroke="#000" stroke-width="3"/><path d="M78 112 C76 76 72 50 80 22 L64 32 L58 20 C63 52 66 80 66 112 Z" fill="#ddd" stroke="#000" stroke-width="3"/><path d="M34 112 C38 92 62 92 66 112 Z" fill="#000"/></svg>' }
+          { n: '1', svg: '<svg viewBox="0 0 100 120" style="width:38px;height:48px;display:block;margin:0 auto;"><path d="M26 112 C27 78 29 52 20 22 L38 34 L50 14 L62 34 L80 22 C71 52 73 78 74 112 Z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M46 60 Q50 56 54 60 Q50 65 46 60 Z" fill="#888" stroke="#000" stroke-width="2"/></svg>' },
+          { n: '2', svg: '<svg viewBox="0 0 100 120" style="width:38px;height:48px;display:block;margin:0 auto;"><path d="M26 112 C27 78 29 52 20 22 L38 34 L50 14 L62 34 L80 22 C71 52 73 78 74 112 Z" fill="#fff" stroke="#000" stroke-width="3"/><ellipse cx="50" cy="68" rx="9" ry="13" fill="#000"/></svg>' },
+          { n: '3', svg: '<svg viewBox="0 0 100 120" style="width:38px;height:48px;display:block;margin:0 auto;"><path d="M26 112 C27 78 29 52 20 22 L38 34 L50 14 L62 34 L80 22 C71 52 73 78 74 112 Z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M39 98 C37 70 39 46 50 46 C61 46 63 70 61 98 Z" fill="#000"/></svg>' },
+          { n: '4', svg: '<svg viewBox="0 0 100 120" style="width:38px;height:48px;display:block;margin:0 auto;"><path d="M22 112 C24 76 28 50 20 22 L36 32 L42 20 C37 52 34 80 34 112 Z" fill="#ddd" stroke="#000" stroke-width="3"/><path d="M78 112 C76 76 72 50 80 22 L64 32 L58 20 C63 52 66 80 66 112 Z" fill="#ddd" stroke="#000" stroke-width="3"/><path d="M34 112 C38 92 62 92 66 112 Z" fill="#000"/></svg>' }
         ];
 
         const stageBoxesHtml = stageSvgs.map(function (st) {
@@ -1866,12 +1866,12 @@
                 '</div>' +
 
                 // HÖGER KOLUMN (11-20 + SIDFOT)
-                '<div style="display:flex;flex-direction:column;justify-content:space-between;gap:5px;">' +
+                '<div style="display:flex;flex-direction:column;gap:14px;">' +
                   '<div style="display:flex;justify-content:space-between;"><span><strong>11 GRENHÅL</strong> Finns hål större än 5 cm i grenarna?</span><span>' + jaNejHtml(data.q11_grenhal) + '</span></div>' +
                   '<div style="display:flex;justify-content:space-between;"><span><strong>12 DÖD VED I KRONAN</strong> Finns gott om död ved i kronan?</span><span>' + jaNejHtml(data.q12_dodkrona) + '</span></div>' +
                   '<div style="display:flex;justify-content:space-between;"><span><strong>13 LIGGANDE DÖD VED</strong> Finns gott om liggande död ved på marken?</span><span>' + jaNejHtml(data.q13_dodmark) + '</span></div>' +
                   '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px;">' +
-                    '<span style="font-size:7pt;"><strong>14 FLÄKSKADOR/PARASITER/KÅD- &amp; SAVFLÖDEN/VATTENFYLLDA HÅLOR</strong><br>Finns fläkskador, inskärning, kådutslag, savflöden eller vattenfyllda hålor?</span>' +
+                    '<span style="font-size:7pt;"><strong>14 FLÄKSKADOR/ÅRBRÄNNING/BLIXTNEDSLAG/SAVFLÖDEN/VATTENFYLLDA FICKOR</strong><br>Finns det fläkskador, årbränning, blixtnedslag, savflöden eller vattenfyllda fickor i trädet?</span>' +
                     '<span style="white-space:nowrap;">' + jaNejHtml(data.q14_skador) + '</span>' +
                   '</div>' +
 
@@ -1901,24 +1901,24 @@
 
                     '<div style="margin-top:1.5px;">' +
                       '<div style="font-weight:700;font-size:7pt;">18 Beskriv trädets habitatsvärden i generella termer:</div>' +
-                      '<div style="border-bottom:1px solid #000;min-height:15px;font-size:7pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q18_text) + '</div>' +
-                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Klassificering:</span><span>' +
+                        '<div style="border:1px solid #000;min-height:6mm;font-size:7pt;font-style:italic;padding:1px 2px;">' + escapeHtml(data.q18_text) + '</div>' +
+                        '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Hur skulle du klassificera trädets habitatvärden?</span><span>' +
                         SCALE_OPTIONS.map(function (s) { return boxMark(data.q18_klass === s, s); }).join('') +
                       '</span></div>' +
                     '</div>' +
 
                     '<div style="margin-top:2px;">' +
                       '<div style="font-weight:700;font-size:7pt;">19 Finns höga landskapliga värden kopplade till trädet? I så fall vilka?</div>' +
-                      '<div style="border-bottom:1px solid #000;min-height:15px;font-size:7pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q19_text) + '</div>' +
-                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Klassificering:</span><span>' +
+                      '<div style="border:1px solid #000;min-height:6mm;font-size:7pt;font-style:italic;padding:1px 2px;">' + escapeHtml(data.q19_text) + '</div>' +
+                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Hur skulle du klassificera de landskapliga värdena?</span><span>' +
                         SCALE_OPTIONS.map(function (s) { return boxMark(data.q19_klass === s, s); }).join('') +
                       '</span></div>' +
                     '</div>' +
 
                     '<div style="margin-top:2px;">' +
                       '<div style="font-weight:700;font-size:7pt;">20 Vilka faktorer, om sådana finns, utgör ett hot mot trädet?</div>' +
-                      '<div style="border-bottom:1px solid #000;min-height:15px;font-size:7pt;font-style:italic;padding:0 2px;">' + escapeHtml(data.q20_text) + '</div>' +
-                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Klassificering:</span><span>' +
+                      '<div style="border:1px solid #000;min-height:6mm;font-size:7pt;font-style:italic;padding:1px 2px;">' + escapeHtml(data.q20_text) + '</div>' +
+                      '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Hur skulle du klassificera dessa hot?</span><span>' +
                         SCALE_OPTIONS.map(function (s) { return boxMark(data.q20_klass === s, s); }).join('') +
                       '</span></div>' +
                     '</div>' +
