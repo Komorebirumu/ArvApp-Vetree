@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Digital VETree Trädinventering – Skyddsvärda Träd</title>
-  
   <!-- Google Fonts: Botanisk & heraldisk elegans förenat med funktionell läsbarhet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,18 +127,18 @@
       display: none;
     }
 
-    /* Print-specifik motor för 100% precision på A4 */
+    /* Print-specifik motor för 100% precision på A4 LIGGANDE (LANDSCAPE) */
     @media print {
       @page {
-        size: A4 portrait;
-        margin: 10mm 10mm 10mm 10mm;
+        size: A4 landscape;
+        margin: 5mm 8mm 5mm 8mm;
       }
 
       body {
         background-color: white !important;
         background-image: none !important;
-        color: #0f172a !important;
-        font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+        color: #000 !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
         margin: 0 !important;
         padding: 0 !important;
       }
@@ -169,8 +168,8 @@
       .print-page-1 {
         page-break-after: always;
         break-after: page;
-        height: 100%;
-        max-height: 275mm;
+        height: 198mm;
+        max-height: 198mm;
         box-sizing: border-box;
         overflow: hidden;
       }
@@ -178,6 +177,7 @@
       .print-page-2 {
         page-break-before: always;
         break-before: page;
+        min-height: 198mm;
         box-sizing: border-box;
       }
 
@@ -186,39 +186,45 @@
         break-inside: avoid;
       }
 
-      .compact-collage {
+      /* Liggande fotokollage */
+      .landscape-collage-1 {
         display: grid !important;
+        grid-template-columns: 1fr !important;
         gap: 8px !important;
       }
-      .compact-collage.photos-1 {
-        grid-template-columns: 1fr !important;
+      .landscape-collage-1 img {
+        max-height: 105mm !important;
+        object-fit: contain;
+        background: #f8fafc;
       }
-      .compact-collage.photos-1 img {
+
+      .landscape-collage-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+      .landscape-collage-2 img {
         max-height: 95mm !important;
         object-fit: cover;
       }
-      .compact-collage.photos-2 {
-        grid-template-columns: 1fr 1fr !important;
+
+      .landscape-collage-3 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        gap: 8px !important;
       }
-      .compact-collage.photos-2 img {
-        max-height: 75mm !important;
-        object-fit: cover;
-      }
-      .compact-collage.photos-3 {
-        grid-template-columns: repeat(3, 1fr) !important;
-      }
-      .compact-collage.photos-3 img {
-        max-height: 65mm !important;
+      .landscape-collage-3 img {
+        max-height: 90mm !important;
         object-fit: cover;
       }
 
-      .multi-collage {
+      .landscape-collage-multi {
         display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 12px !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
       }
-      .multi-collage img {
-        max-height: 70mm !important;
+      .landscape-collage-multi img {
+        max-height: 75mm !important;
         object-fit: cover;
       }
     }
@@ -260,12 +266,18 @@
         <div class="flex items-center gap-2.5 self-start sm:self-center">
           <button type="button" onclick="loadHypotheticalExample()" class="px-3.5 py-2.5 bg-bark-700 hover:bg-bark-600 text-amberwood-200 font-semibold text-xs rounded-xl shadow-md transition border border-amberwood-400/30 flex items-center gap-1.5" title="Fyll i ett komplett testexempel med en jätteek">
             <svg class="w-4 h-4 text-amberwood-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-            <span>Ladda hypotetiskt exempel</span>
+            <span>Hypotetiskt exempel</span>
           </button>
-          <button type="button" onclick="prepareAndPrint()" class="px-4 py-2.5 bg-gradient-to-r from-amberwood-600 to-amberwood-700 hover:from-amberwood-500 hover:to-amberwood-600 text-white font-semibold text-xs rounded-xl shadow-md hover:shadow-lg transition-all duration-200 border border-amberwood-400/40 flex items-center gap-2">
-            <svg class="w-4 h-4 text-amberwood-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-            <span>Generera PDF (2 sidor)</span>
-          </button>
+          
+          <div class="inline-flex rounded-xl shadow-md">
+            <button type="button" onclick="prepareAndPrint()" class="px-4 py-2.5 bg-gradient-to-r from-amberwood-600 to-amberwood-700 hover:from-amberwood-500 hover:to-amberwood-600 text-white font-semibold text-xs rounded-l-xl transition-all border border-amberwood-400/40 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amberwood-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+              <span>Skriv ut / PDF (Liggande A4)</span>
+            </button>
+            <button type="button" onclick="openPrintInPopup()" class="px-2.5 py-2.5 bg-amberwood-800 hover:bg-amberwood-700 text-amberwood-200 text-xs font-bold rounded-r-xl border-t border-b border-r border-amberwood-400/40 transition" title="Öppna ren utskriftsvy i ny flik">
+              ⤢
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1078,7 +1090,10 @@
         <div class="flex items-center gap-2">
           <button type="button" onclick="prepareAndPrint()" class="px-5 py-2.5 bg-gradient-to-r from-amberwood-700 to-amberwood-800 hover:from-amberwood-600 hover:to-amberwood-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-2">
             <svg class="w-4 h-4 text-amberwood-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-            <span>Generera PDF (2 sidor)</span>
+            <span>Skriv ut / PDF (Liggande A4)</span>
+          </button>
+          <button type="button" onclick="openPrintInPopup()" class="px-3.5 py-2.5 bg-bark-200 hover:bg-bark-300 text-bark-900 font-semibold text-xs rounded-xl transition" title="Öppna ren utskrift i ny flik för att undvika iframe-blockering">
+            Öppna i ny flik
           </button>
           <button type="button" onclick="exportJSON()" class="px-3.5 py-2.5 bg-moss-800 hover:bg-moss-700 text-white font-semibold text-xs rounded-xl transition">
             Exportera JSON
@@ -1088,216 +1103,254 @@
 
     </form>
 
-    <!-- PRINT-ONLY CLEAN DOCUMENT ENGINE (Dold på skärm, aktiveras vid @media print) -->
-    <div id="printDocument" class="text-slate-900">
+    <!-- PRINT-ONLY CLEAN DOCUMENT ENGINE: 1:1 REPLIKA AV VETREE LIGGANDE A4 (297 x 210 mm) -->
+    <div id="printDocument" class="text-black font-sans leading-tight">
       
-      <!-- ================= SIDA 1: OFFICIELL VETTREE BLANKETT ================= -->
-      <section class="print-page-1 flex flex-col justify-between text-[8.5pt] leading-tight">
+      <!-- ================= SIDA 1: EXAKT VETTREE ORIGINALBLANKETT (A4 LANDSCAPE) ================= -->
+      <section class="print-page-1 flex flex-col justify-between text-[7pt] leading-[1.15] border-box px-1">
         <div>
-          <!-- Blankett Huvud -->
-          <div class="text-center pb-2 mb-2 border-b-2 border-slate-800">
-            <h1 class="text-base font-black tracking-tight text-slate-900 uppercase">Blankett Fältövning Inventering av Skyddsvärda träd</h1>
-            <div class="flex justify-between items-center text-[7.5pt] text-slate-600 mt-1">
-              <span>EU-projekt VETree (Vocational Education and Training on European Veteran Trees)</span>
-              <span>Träd-UUID: <span id="p1Uuid" class="font-mono font-bold text-slate-900"></span></span>
-            </div>
+          <!-- Blankettens centrerade huvudtitel -->
+          <div class="text-center pb-1 mb-1">
+            <h1 class="text-[10pt] font-extrabold tracking-tight text-black uppercase">Blankett Fältövning Inventering av Skyddsvärda träd</h1>
           </div>
 
-          <!-- Administrativ information (Fälthuvud) -->
-          <div class="grid grid-cols-12 gap-2 pb-2 mb-2 border-b border-slate-300 text-[8pt]">
-            <div class="col-span-8 grid grid-cols-2 gap-1.5">
-              <div><span class="font-bold">Namn:</span> <span id="p1Name" class="border-b border-dotted border-slate-500 pb-0.5 inline-block w-36"></span></div>
-              <div><span class="font-bold">1. Datum:</span> <span id="p1Date" class="border-b border-dotted border-slate-500 pb-0.5 inline-block w-28"></span></div>
-              <div><span class="font-bold">2. Område:</span> <span id="p1Area" class="border-b border-dotted border-slate-500 pb-0.5 inline-block w-36"></span></div>
-              <div><span class="font-bold">3. Koordinater:</span> <span id="p1Coords" class="border-b border-dotted border-slate-500 pb-0.5 inline-block w-36 font-mono text-[7.5pt]"></span></div>
-            </div>
-            <div class="col-span-4 flex items-center justify-end">
-              <div class="border border-slate-400 p-1.5 rounded text-[7.5pt] bg-slate-50 text-right">
-                <span class="font-bold">Registreras i Artportalen:</span>
-                <span id="p1ArtportalKryss" class="inline-block w-4 h-4 text-center font-bold border border-slate-700 ml-1 bg-white"></span>
+          <!-- Administrativt Fälthuvud (Identiskt med pappersblanketten) -->
+          <div class="flex justify-between items-start mb-1 text-[7pt]">
+            <div class="w-[58%] border border-black p-1 bg-white">
+              <div class="grid grid-cols-12 gap-1 items-center pb-0.5 border-b border-dotted border-gray-400">
+                <span class="col-span-3 font-bold">Namn:</span>
+                <span id="p1Name" class="col-span-9 font-medium text-[7.5pt]"></span>
+              </div>
+              <div class="grid grid-cols-12 gap-1 items-center py-0.5 border-b border-dotted border-gray-400">
+                <span class="col-span-3 font-bold">1 DATUM:</span>
+                <span id="p1Date" class="col-span-9 font-mono text-[7pt]"></span>
+              </div>
+              <div class="grid grid-cols-12 gap-1 items-center py-0.5 border-b border-dotted border-gray-400">
+                <span class="col-span-3 font-bold">2 OMRÅDE:</span>
+                <span id="p1Area" class="col-span-9 text-[7pt]"></span>
+              </div>
+              <div class="grid grid-cols-12 gap-1 items-center pt-0.5">
+                <span class="col-span-3 font-bold">3 KOORDINATER:</span>
+                <span id="p1Coords" class="col-span-9 font-mono text-[6.5pt]"></span>
               </div>
             </div>
+
+            <!-- Kryssa i rutorna / Artportalen -->
+            <div class="w-[38%] flex flex-col items-end justify-start pt-1 text-[7pt]">
+              <div class="flex items-center gap-1.5 border border-black px-2 py-1 bg-white">
+                <span>Registreras i Artportalen</span>
+                <span id="p1ArtportalKryss" class="inline-block w-3.5 h-3.5 text-center leading-3 font-bold border border-black bg-white"></span>
+              </div>
+              <span class="text-[6pt] text-gray-600 mt-0.5">Träd-UUID: <span id="p1Uuid" class="font-mono text-black"></span></span>
+            </div>
           </div>
 
-          <!-- Tvåkolumnslayout exakt som VETree originalblankett -->
-          <div class="grid grid-cols-2 gap-4">
+          <!-- De två jämna huvudkolumnerna på pappersarket -->
+          <div class="grid grid-cols-2 gap-3 items-start">
             
-            <!-- Vänster kolumn (Punkt 4 - 10) -->
-            <div class="space-y-2 border-r border-slate-200 pr-3">
+            <!-- VÄNSTER KOLUMN (Punkt 4 - 10) -->
+            <div class="space-y-1 pr-1 border-r border-gray-300">
               
-              <!-- 4. Var växer trädet? -->
+              <!-- 4 Var växer trädet? -->
               <div>
-                <p class="font-bold text-[8.5pt] border-b border-slate-300 pb-0.5 mb-1">UPPGIFTER OM TRÄD OCH VÄXTMILJÖ<br><span class="font-bold">4. VAR VÄXER TRÄDET?</span></p>
-                <div id="p1MiljoGrid" class="grid grid-cols-3 gap-y-0.5 text-[7.5pt]"></div>
-                <p id="p1MiljoAnnat" class="text-[7.5pt] mt-0.5 italic"></p>
+                <p class="font-extrabold text-[7pt] uppercase tracking-tight">UPPGIFTER OM TRÄD OCH VÄXTMILJÖ</p>
+                <p class="font-bold text-[7pt]">4 VAR VÄXER TRÄDET?</p>
+                <div id="p1MiljoGrid" class="grid grid-cols-4 gap-x-1 gap-y-0 text-[6.5pt] mt-0.5"></div>
+                <div id="p1MiljoAnnatLine" class="text-[6.5pt] mt-0.5">Annat: <span id="p1MiljoAnnat" class="underline"></span></div>
               </div>
 
-              <!-- 5. Trädslag -->
-              <div>
-                <p class="font-bold text-[8pt] border-b border-slate-300 pb-0.5 mb-1">5. TRÄDSLAG</p>
-                <div id="p1TradslagGrid" class="grid grid-cols-3 gap-y-0.5 text-[7.5pt]"></div>
-                <p id="p1TradslagAnnat" class="text-[7.5pt] mt-0.5 italic"></p>
+              <!-- 5 Trädslag -->
+              <div class="pt-0.5">
+                <p class="font-bold text-[7pt]">5 TRÄDSLAG</p>
+                <div id="p1TradslagGrid" class="grid grid-cols-4 gap-x-1 gap-y-0 text-[6.5pt] mt-0.5"></div>
+                <div id="p1TradslagAnnatLine" class="text-[6.5pt] mt-0.5">Annat: <span id="p1TradslagAnnat" class="underline"></span></div>
               </div>
 
-              <!-- 6. Stamomkrets -->
-              <div>
-                <p class="font-bold text-[8pt] border-b border-slate-300 pb-0.5 mb-1">6. STAMOMKRETS 1,3 m OVAN MARK</p>
-                <div id="p1OmkretsGrid" class="grid grid-cols-2 gap-y-0.5 text-[7.5pt]"></div>
+              <!-- 6 Stamomkrets -->
+              <div class="pt-0.5">
+                <p class="font-bold text-[7pt]">6 STAMOMKRETS 1,3 m OVAN MARK</p>
+                <div id="p1OmkretsGrid" class="grid grid-cols-3 gap-x-1 gap-y-0 text-[6.5pt] mt-0.5"></div>
               </div>
 
-              <!-- 7. Trädform -->
-              <div>
-                <p class="font-bold text-[8pt] border-b border-slate-300 pb-0.5 mb-1">7. TRÄDFORM</p>
-                <div id="p1TradformGrid" class="grid grid-cols-2 gap-y-0.5 text-[7.5pt]"></div>
+              <!-- 7 Trädform -->
+              <div class="pt-0.5">
+                <p class="font-bold text-[7pt]">7 TRÄDFORM</p>
+                <div id="p1TradformGrid" class="grid grid-cols-2 gap-x-1 gap-y-0 text-[6.5pt] mt-0.5"></div>
               </div>
 
-              <!-- 8. Stående / Liggande -->
-              <div>
-                <p class="font-bold text-[8pt] border-b border-slate-300 pb-0.5 mb-1">8. STÅENDE/LIGGANDE</p>
-                <div id="p1PositionGrid" class="grid grid-cols-3 gap-y-0.5 text-[7.5pt]"></div>
+              <!-- 8 Stående / Liggande -->
+              <div class="pt-0.5">
+                <p class="font-bold text-[7pt]">8 STÅENDE/LIGGANDE</p>
+                <div id="p1PositionGrid" class="grid grid-cols-3 gap-x-1 gap-y-0 text-[6.5pt] mt-0.5"></div>
               </div>
 
-              <!-- 9. Levande / Död -->
-              <div>
-                <p class="font-bold text-[8pt] border-b border-slate-300 pb-0.5 mb-1">9. LEVANDE/DÖD</p>
-                <div id="p1VitalitetGrid" class="flex gap-4 text-[7.5pt]"></div>
+              <!-- 9 Levande / Död -->
+              <div class="pt-0.5">
+                <p class="font-bold text-[7pt]">9 LEVANDE/DÖD</p>
+                <div id="p1VitalitetGrid" class="flex gap-4 text-[6.5pt] mt-0.5"></div>
               </div>
 
-              <!-- 10. Stamhålighet med Stadium 1-4 illustrationer -->
-              <div>
-                <div class="flex justify-between items-center border-b border-slate-300 pb-0.5 mb-1">
-                  <p class="font-bold text-[8pt]">10. STAMHÅLIGHET</p>
-                  <div id="p1HalFinnsVal" class="text-[7.5pt] flex gap-2"></div>
+              <!-- 10 Stamhålighet (Fråga Ja/Nej/Osäker + Rektangulärt boxad bildrad 1, 2, 3, 4) -->
+              <div class="pt-0.5">
+                <div class="flex justify-between items-center text-[7pt]">
+                  <span class="font-bold">10 STAMHÅLIGHET</span>
+                  <div class="flex items-center gap-1.5 text-[6.5pt]">
+                    <span>Finns håligheter i stammen?</span>
+                    <span id="p1HalFinnsVal" class="flex gap-1.5 font-bold"></span>
+                  </div>
                 </div>
-                <div class="grid grid-cols-4 gap-1 text-center mt-1">
-                  <div id="p1SvgBox1" class="border border-slate-300 rounded p-1">
-                    <svg viewBox="0 0 100 120" class="w-10 h-12 mx-auto stroke-slate-800 fill-none" stroke-width="2.5">
-                      <path d="M25 110 C 25 80, 30 50, 20 20 L 40 35 L 50 15 L 60 35 L 80 20 C 70 50, 75 80, 75 110 Z" fill="#f1f5f9" />
-                    </svg>
-                    <p class="text-[7pt] font-bold mt-0.5">1</p>
-                  </div>
-                  <div id="p1SvgBox2" class="border border-slate-300 rounded p-1">
-                    <svg viewBox="0 0 100 120" class="w-10 h-12 mx-auto stroke-slate-800 fill-none" stroke-width="2.5">
-                      <path d="M25 110 C 25 80, 30 50, 20 20 L 40 35 L 50 15 L 60 35 L 80 20 C 70 50, 75 80, 75 110 Z" fill="#f1f5f9" />
-                      <ellipse cx="50" cy="65" rx="8" ry="12" fill="#475569" />
-                    </svg>
-                    <p class="text-[7pt] font-bold mt-0.5">2</p>
-                  </div>
-                  <div id="p1SvgBox3" class="border border-slate-300 rounded p-1">
-                    <svg viewBox="0 0 100 120" class="w-10 h-12 mx-auto stroke-slate-800 fill-none" stroke-width="2.5">
-                      <path d="M25 110 C 25 80, 30 50, 20 20 L 40 35 L 50 15 L 60 35 L 80 20 C 70 50, 75 80, 75 110 Z" fill="#f1f5f9" />
-                      <path d="M 40 95 C 38 65, 38 45, 50 45 C 62 45, 62 65, 60 95 Z" fill="#475569" />
-                    </svg>
-                    <p class="text-[7pt] font-bold mt-0.5">3</p>
-                  </div>
-                  <div id="p1SvgBox4" class="border border-slate-300 rounded p-1">
-                    <svg viewBox="0 0 100 120" class="w-10 h-12 mx-auto stroke-slate-800 fill-none" stroke-width="2.5">
-                      <path d="M20 110 C 22 70, 28 45, 20 20 L 35 30 L 42 18 C 36 50, 32 80, 32 110 Z" fill="#cbd5e1" />
-                      <path d="M80 110 C 78 70, 72 45, 80 20 L 65 30 L 58 18 C 64 50, 68 80, 68 110 Z" fill="#cbd5e1" />
-                      <path d="M 32 110 C 35 90, 65 90, 68 110 Z" fill="#475569" />
-                    </svg>
-                    <p class="text-[7pt] font-bold mt-0.5">4</p>
+
+                <div class="border border-black p-1 bg-white mt-0.5">
+                  <div class="grid grid-cols-4 gap-1 text-center">
+                    <div id="p1SvgBox1" class="border border-black p-0.5 bg-white">
+                      <svg viewBox="0 0 100 120" class="w-8 h-10 mx-auto stroke-black fill-none" stroke-width="2.5">
+                        <path d="M25 110 C 25 80, 30 50, 20 20 L 40 35 L 50 15 L 60 35 L 80 20 C 70 50, 75 80, 75 110 Z" fill="#ffffff" />
+                      </svg>
+                      <p class="text-[6pt] font-extrabold mt-0.5 border-t border-black">1</p>
+                    </div>
+                    <div id="p1SvgBox2" class="border border-black p-0.5 bg-white">
+                      <svg viewBox="0 0 100 120" class="w-8 h-10 mx-auto stroke-black fill-none" stroke-width="2.5">
+                        <path d="M25 110 C 25 80, 30 50, 20 20 L 40 35 L 50 15 L 60 35 L 80 20 C 70 50, 75 80, 75 110 Z" fill="#ffffff" />
+                        <ellipse cx="50" cy="65" rx="8" ry="12" fill="#000000" />
+                      </svg>
+                      <p class="text-[6pt] font-extrabold mt-0.5 border-t border-black">2</p>
+                    </div>
+                    <div id="p1SvgBox3" class="border border-black p-0.5 bg-white">
+                      <svg viewBox="0 0 100 120" class="w-8 h-10 mx-auto stroke-black fill-none" stroke-width="2.5">
+                        <path d="M25 110 C 25 80, 30 50, 20 20 L 40 35 L 50 15 L 60 35 L 80 20 C 70 50, 75 80, 75 110 Z" fill="#ffffff" />
+                        <path d="M 40 95 C 38 65, 38 45, 50 45 C 62 45, 62 65, 60 95 Z" fill="#000000" />
+                      </svg>
+                      <p class="text-[6pt] font-extrabold mt-0.5 border-t border-black">3</p>
+                    </div>
+                    <div id="p1SvgBox4" class="border border-black p-0.5 bg-white">
+                      <svg viewBox="0 0 100 120" class="w-8 h-10 mx-auto stroke-black fill-none" stroke-width="2.5">
+                        <path d="M20 110 C 22 70, 28 45, 20 20 L 35 30 L 42 18 C 36 50, 32 80, 32 110 Z" fill="#e5e7eb" />
+                        <path d="M80 110 C 78 70, 72 45, 80 20 L 65 30 L 58 18 C 64 50, 68 80, 68 110 Z" fill="#e5e7eb" />
+                        <path d="M 32 110 C 35 90, 65 90, 68 110 Z" fill="#000000" />
+                      </svg>
+                      <p class="text-[6pt] font-extrabold mt-0.5 border-t border-black">4</p>
+                    </div>
                   </div>
                 </div>
               </div>
 
             </div>
 
-            <!-- Höger kolumn (Punkt 11 - 20) -->
-            <div class="space-y-2">
+            <!-- HÖGER KOLUMN (Punkt 11 - 20 samt Sidfot) -->
+            <div class="space-y-1 pl-1">
               
               <!-- 11 Grenhål -->
-              <div class="flex justify-between items-center border-b border-slate-200 pb-0.5">
-                <div>
-                  <span class="font-bold text-[8pt]">11. GRENHÅL</span>
-                  <span class="text-[7pt] text-slate-600 ml-1">Finns hål större än 5 cm i grenarna?</span>
-                </div>
-                <div id="p1GrenhalVal" class="flex gap-2 text-[7.5pt]"></div>
+              <div class="flex justify-between items-center text-[7pt]">
+                <div><span class="font-bold">11 GRENHÅL</span> <span class="text-[6.5pt] ml-1">Finns hål större än 5 cm i grenarna?</span></div>
+                <div id="p1GrenhalVal" class="flex gap-2 text-[6.5pt]"></div>
               </div>
 
-              <!-- 12 Död ved krona -->
-              <div class="flex justify-between items-center border-b border-slate-200 pb-0.5">
-                <div>
-                  <span class="font-bold text-[8pt]">12. DÖD VED I KRONAN</span>
-                  <span class="text-[7pt] text-slate-600 ml-1">Finns gott om död ved i kronan?</span>
-                </div>
-                <div id="p1DodKronaVal" class="flex gap-2 text-[7.5pt]"></div>
+              <!-- 12 Död ved kronan -->
+              <div class="flex justify-between items-center text-[7pt]">
+                <div><span class="font-bold">12 DÖD VED I KRONAN</span> <span class="text-[6.5pt] ml-1">Finns gott om död ved i kronan?</span></div>
+                <div id="p1DodKronaVal" class="flex gap-2 text-[6.5pt]"></div>
               </div>
 
               <!-- 13 Liggande död ved -->
-              <div class="flex justify-between items-center border-b border-slate-200 pb-0.5">
-                <div>
-                  <span class="font-bold text-[8pt]">13. LIGGANDE DÖD VED</span>
-                  <span class="text-[7pt] text-slate-600 ml-1">Gott om liggande död ved på marken?</span>
-                </div>
-                <div id="p1DodMarkVal" class="flex gap-2 text-[7.5pt]"></div>
+              <div class="flex justify-between items-center text-[7pt]">
+                <div><span class="font-bold">13 LIGGANDE DÖD VED</span> <span class="text-[6.5pt] ml-1">Finns gott om liggande död ved på marken</span></div>
+                <div id="p1DodMarkVal" class="flex gap-2 text-[6.5pt]"></div>
               </div>
 
-              <!-- 14 Skador och flöden -->
-              <div class="flex justify-between items-center border-b border-slate-200 pb-0.5">
-                <div>
-                  <span class="font-bold text-[8pt]">14. SKADOR / FLÖDEN</span>
-                  <span class="text-[7pt] text-slate-600 ml-1">Fläkskador, kåd-/savflöde, vattenhål?</span>
+              <!-- 14 Fläkskador etc -->
+              <div class="flex justify-between items-start text-[7pt]">
+                <div class="w-[75%] leading-none">
+                  <span class="font-bold text-[6.5pt]">14 FLÄKSKADOR/SKRÄLLNING/BLIXTNEDSLAG/SAVFLÖDEN/VATTENFYLLDA FICKOR</span><br>
+                  <span class="text-[6pt]">Finns det fläkskador, ärrbildning, blixtnedslag, savflöden eller vattenfyllda fickor i trädet?</span>
                 </div>
-                <div id="p1SavflodeVal" class="flex gap-2 text-[7.5pt]"></div>
+                <div id="p1SavflodeVal" class="flex gap-2 text-[6.5pt] pt-0.5"></div>
               </div>
 
               <!-- 15 Röta -->
-              <div class="border-b border-slate-200 pb-1">
-                <span class="font-bold text-[8pt]">15. RÖTA OCH MULM</span>
-                <div class="space-y-0.5 mt-0.5 text-[7.5pt]">
-                  <div class="flex justify-between"><span>Finns vitröta i/på trädet?</span><span id="p1VitrotaVal" class="flex gap-2"></span></div>
-                  <div class="flex justify-between"><span>Finns brunröta i/på trädet?</span><span id="p1BrunrotaVal" class="flex gap-2"></span></div>
-                  <div class="flex justify-between font-bold"><span>Finns det mulm i trädet?</span><span id="p1MulmVal" class="flex gap-2"></span></div>
+              <div class="text-[7pt]">
+                <span class="font-bold">15 RÖTA</span>
+                <div class="space-y-0 mt-0.5 text-[6.5pt]">
+                  <div class="flex justify-between items-center"><span>Finns vitröta i/på trädet?</span><span id="p1VitrotaVal" class="flex gap-2"></span></div>
+                  <div class="flex justify-between items-center"><span>Finns brunröta i/på trädet?</span><span id="p1BrunrotaVal" class="flex gap-2"></span></div>
+                  <div class="flex justify-between items-center"><span>Finns det mulm i trädet?</span><span id="p1MulmVal" class="flex gap-2"></span></div>
                 </div>
               </div>
 
               <!-- 16 Påväxt -->
-              <div>
-                <span class="font-bold text-[8pt] border-b border-slate-300 pb-0.5 block mb-0.5">16. PÅVÄXT PÅ TRÄDET</span>
-                <div id="p1PavaxtGrid" class="grid grid-cols-3 gap-y-0.5 text-[7.5pt]"></div>
+              <div class="pt-0.5">
+                <span class="font-bold text-[7pt]">16 PÅVÄXT PÅ TRÄDET?</span>
+                <div id="p1PavaxtGrid" class="grid grid-cols-3 gap-x-1 gap-y-0 text-[6.5pt] mt-0.5"></div>
               </div>
 
               <!-- 17 Fauna -->
-              <div>
-                <span class="font-bold text-[8pt] border-b border-slate-300 pb-0.5 block mb-0.5">17. FAUNAINDIKATIONER</span>
-                <div id="p1FaunaGrid" class="grid grid-cols-2 gap-y-0.5 text-[7.5pt]"></div>
+              <div class="pt-0.5">
+                <span class="font-bold text-[7pt]">17 FAUNAINDIKATIONER?</span>
+                <div id="p1FaunaGrid" class="grid grid-cols-2 gap-x-1 gap-y-0 text-[6.5pt] mt-0.5"></div>
               </div>
 
-              <!-- Övrig info (18-20) -->
-              <div class="pt-1">
-                <span class="font-bold text-[8pt] border-b border-slate-400 pb-0.5 block mb-1">ÖVRIG INFORMATION</span>
+              <!-- Övrig Information (18 - 20) -->
+              <div class="pt-0.5 space-y-1">
+                <span class="font-extrabold text-[7pt] uppercase tracking-tight block">ÖVRIG INFORMATION</span>
                 
                 <!-- 18 -->
-                <div class="mb-1">
-                  <p class="font-bold text-[7.5pt]">18. Beskriv trädets habitatvärden i generella termer:</p>
-                  <p id="p1HabBeskr" class="text-[7.5pt] italic border-b border-slate-200 min-h-[14px]"></p>
-                  <div class="flex justify-between items-center text-[7pt] mt-0.5">
-                    <span>Klassificering:</span>
+                <div>
+                  <p class="font-bold text-[6.5pt]">18 Beskriv trädets habitatvärden i generella termer:</p>
+                  <div class="border-b border-black min-h-[12px] text-[6.5pt] italic px-1" id="p1HabBeskr"></div>
+                  <div class="flex justify-between items-center text-[6pt] mt-0.5">
+                    <span>Hur skulle du klassificera trädets habitatvärden?</span>
                     <div id="p1HabKlass" class="flex gap-1.5 font-bold"></div>
                   </div>
                 </div>
 
                 <!-- 19 -->
-                <div class="mb-1">
-                  <p class="font-bold text-[7.5pt]">19. Finns höga landskapliga värden kopplade till trädet?</p>
-                  <p id="p1LandBeskr" class="text-[7.5pt] italic border-b border-slate-200 min-h-[14px]"></p>
-                  <div class="flex justify-between items-center text-[7pt] mt-0.5">
-                    <span>Landskaplig klass:</span>
+                <div>
+                  <p class="font-bold text-[6.5pt]">19 Finns höga landskapliga värden kopplade till trädet? I så fall vilka?</p>
+                  <div class="border-b border-black min-h-[12px] text-[6.5pt] italic px-1" id="p1LandBeskr"></div>
+                  <div class="flex justify-between items-center text-[6pt] mt-0.5">
+                    <span>Hur skulle du klassificera de landskapliga värdena?</span>
                     <div id="p1LandKlass" class="flex gap-1.5 font-bold"></div>
                   </div>
                 </div>
 
                 <!-- 20 -->
                 <div>
-                  <p class="font-bold text-[7.5pt]">20. Vilka faktorer utgör ett hot mot trädet?</p>
-                  <p id="p1HotBeskr" class="text-[7.5pt] italic border-b border-slate-200 min-h-[14px]"></p>
-                  <div class="flex justify-between items-center text-[7pt] mt-0.5">
-                    <span>Hotgrad:</span>
+                  <p class="font-bold text-[6.5pt]">20 Vilka faktorer, om sådana finns, utgör ett hot mot trädet?</p>
+                  <div class="border-b border-black min-h-[12px] text-[6.5pt] italic px-1" id="p1HotBeskr"></div>
+                  <div class="flex justify-between items-center text-[6pt] mt-0.5">
+                    <span>Hur skulle du klassificera dessa hot?</span>
                     <div id="p1HotKlass" class="flex gap-1.5 font-bold"></div>
                   </div>
                 </div>
 
+              </div>
+
+              <!-- Original Sidfot med logotyper och upphovsrätt -->
+              <div class="pt-1 mt-1 border-t border-gray-300 flex justify-between items-end text-[5.5pt] text-gray-700 leading-tight">
+                <div class="w-[65%] space-y-0.5">
+                  <p>Bearbetad efter original framtagen av Neville Fay, Treework Environmental Consultants i samarbete med The Veteran Trees Initiative Project. Illustration av stamhåligheter har vänligen tillhandahållits av Nicklas Jansson.</p>
+                  <p class="font-bold text-black">Svenska Trädföreningen i samarbete med det europeiska VETree-projektet.</p>
+                </div>
+                
+                <!-- Logotyper (Vektor SVG) -->
+                <div class="flex items-center gap-2">
+                  <!-- Svenska Trädföreningen / VETree Logo SVG -->
+                  <div class="flex items-center gap-1">
+                    <svg viewBox="0 0 60 40" class="w-8 h-6 stroke-black fill-none" stroke-width="1.5">
+                      <path d="M10 35 C15 25, 20 20, 25 10 C30 20, 35 25, 45 35 Z" fill="#d1fae5"/>
+                      <path d="M25 10 L25 35 M20 22 L30 18" stroke="#047857" stroke-width="2"/>
+                    </svg>
+                    <span class="font-black text-[6.5pt] tracking-tighter">VETREE</span>
+                  </div>
+
+                  <!-- EU Lifelong Learning Programme Banner -->
+                  <div class="border border-blue-900 bg-blue-900 text-white px-1 py-0.5 text-center text-[5pt] font-sans leading-none flex items-center gap-1">
+                    <span class="text-yellow-300 text-[7pt]">★</span>
+                    <div class="text-left">
+                      <span class="block font-bold">Education and Culture DG</span>
+                      <span>Lifelong Learning Programme</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
             </div>
@@ -1305,67 +1358,63 @@
           </div>
         </div>
 
-        <!-- Blankett Sidfot (Sida 1) -->
-        <div class="border-t-2 border-slate-800 pt-1 mt-2 flex justify-between items-center text-[7pt] text-slate-500">
-          <div>
-            Översatt och anpassad från VETree Project (Treework Environmental Consultants / Veteran Trees Initiative).<br>
-            Illustrationer av stamhåligheter har vänligen tillhandahållits av Nicklas Jansson.
-          </div>
-          <div class="text-right font-bold text-slate-800">
-            Sida 1 av <span class="totalPagesCount">2</span>
-          </div>
+        <!-- Sida 1 Slutindikator -->
+        <div class="text-right text-[6pt] text-gray-500 pt-0.5">
+          Sida 1 av <span class="totalPagesCount">2</span> (Original VETree Fältblankett)
         </div>
       </section>
 
-      <!-- ================= SIDA 2: UTÖKADE NYANSER & FOTOKOLLAGE ================= -->
-      <section class="print-page-2 text-[8.5pt]">
+      <!-- ================= SIDA 2: UTÖKADE NYANSER & FOTOKOLLAGE (A4 LANDSCAPE) ================= -->
+      <section class="print-page-2 text-[7.5pt] leading-tight border-box px-1 pt-1">
         <!-- Sida 2 Huvud -->
-        <div class="flex justify-between items-center border-b-2 border-slate-800 pb-1.5 mb-2.5">
+        <div class="flex justify-between items-center border-b-2 border-black pb-1 mb-2">
           <div>
-            <h2 class="text-sm font-black text-slate-900 uppercase">Utökade Naturvårdsnoteringar & Bilddokumentation</h2>
-            <p class="text-[7.5pt] text-slate-600">Fördjupade fältobservationer och fotodokumentation kopplat till UUID: <span id="p2Uuid" class="font-mono font-bold text-slate-900"></span></p>
+            <h2 class="text-[10pt] font-black uppercase text-black">Bilaga: Utökade Naturvårdsnoteringar & Fotokollage</h2>
+            <p class="text-[6.5pt] text-gray-700">Digital fältrapport kopplad till Träd-UUID: <span id="p2Uuid" class="font-mono font-bold text-black"></span></p>
           </div>
-          <div class="text-right text-[7.5pt] text-slate-500">
-            Träd: <span id="p2TreeTitle" class="font-bold text-slate-800"></span><br>
-            Sida 2 av <span class="totalPagesCount">2</span>
-          </div>
-        </div>
-
-        <!-- Block för fördjupade nyanser (ej officiellt VETree) -->
-        <div class="bg-amber-50/70 border border-amber-300 rounded p-2 mb-3 text-[8pt]">
-          <div class="flex items-center gap-2 mb-1 border-b border-amber-200 pb-1">
-            <span class="bg-amber-200 text-amber-900 font-bold px-1.5 py-0.2 rounded text-[7pt] uppercase">Ej officiellt i VETree</span>
-            <span class="font-bold text-slate-900 text-[8pt]">Fördjupade Naturvårds- & Dendrologiska Nyanser</span>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <p><span class="font-bold">Exakt omkrets:</span> <span id="p2OmkretsExakt">-</span></p>
-              <p><span class="font-bold">Beräknad diameter:</span> <span id="p2DiameterCalc">-</span></p>
-              <p><span class="font-bold">Jätteträd (≥ 314 cm):</span> <span id="p2JattetradStatus">-</span></p>
-            </div>
-            <div>
-              <p><span class="font-bold">Kronvitalitet:</span> <span id="p2Kronmassa">-</span></p>
-              <p><span class="font-bold">Roloff-vitalitetsfas:</span> <span id="p2Roloff">-</span></p>
-              <p><span class="font-bold">Beskuggning:</span> <span id="p2Beskuggning">-</span></p>
-            </div>
-            <div>
-              <p><span class="font-bold">Håligheternas läge:</span> <span id="p2HalPlacering">-</span></p>
-              <p><span class="font-bold">Uppskattad mulmvolym:</span> <span id="p2MulmVolym">-</span></p>
-              <p><span class="font-bold">what3words:</span> <span id="p2W3w" class="font-mono text-[7.5pt]">-</span></p>
-            </div>
-          </div>
-          <div class="mt-1.5 pt-1 border-t border-amber-200">
-            <p><span class="font-bold">Rödlistade arter & specifika artfynd:</span> <span id="p2Artfynd" class="italic text-slate-800">Inga noterade</span></p>
+          <div class="text-right text-[7pt]">
+            <span class="font-bold">Träd:</span> <span id="p2TreeTitle"></span><br>
+            <span class="text-gray-600">Sida 2 av <span class="totalPagesCount">2</span></span>
           </div>
         </div>
 
-        <!-- FOTOKOLLAGE SEKTION -->
-        <div class="mb-2">
-          <div class="flex justify-between items-center border-b border-slate-300 pb-1 mb-2">
-            <h3 class="font-bold text-[8.5pt] text-slate-900 uppercase">Fotokollage & Bildbilaga (<span id="p2PhotoCount">0 foton</span>)</h3>
-            <span class="text-[7pt] text-slate-500">Optimerad layout: 1–3 foton hålls samlade på sida 2</span>
+        <!-- Block för fördjupade biologiska nyanser -->
+        <div class="border border-black p-2 bg-gray-50 mb-2 text-[7pt]">
+          <div class="flex items-center justify-between border-b border-gray-400 pb-1 mb-1">
+            <span class="font-black uppercase tracking-wider text-[7.5pt]">Fördjupade Biologiska Parametrar (Frivilliga nyanser)</span>
+            <span class="text-[6.5pt] italic text-gray-600">SWEREF 99 TM, exakt stamdiameter, Roloff & kryptogamobservationer</span>
           </div>
           
+          <div class="grid grid-cols-4 gap-2">
+            <div class="space-y-0.5 border-r border-gray-300 pr-1">
+              <p><span class="font-bold">Exakt omkrets:</span> <span id="p2OmkretsExakt">-</span></p>
+              <p><span class="font-bold">Beräknad diameter:</span> <span id="p2DiameterCalc">-</span></p>
+              <p><span class="font-bold">Jätteträd (≥ 314 cm):</span> <span id="p2JattetradStatus" class="font-bold">-</span></p>
+            </div>
+            <div class="space-y-0.5 border-r border-gray-300 pr-1">
+              <p><span class="font-bold">Kronvitalitet (%):</span> <span id="p2Kronmassa">-</span></p>
+              <p><span class="font-bold">Roloff-vitalitetsfas:</span> <span id="p2Roloff">-</span></p>
+              <p><span class="font-bold">Hålplacering:</span> <span id="p2HalPlacering">-</span></p>
+            </div>
+            <div class="space-y-0.5 border-r border-gray-300 pr-1">
+              <p><span class="font-bold">Mulmvolym:</span> <span id="p2MulmVolym">-</span></p>
+              <p><span class="font-bold">SWEREF 99 TM:</span> <span id="p2Sweref" class="font-mono text-[6.5pt]">-</span></p>
+              <p><span class="font-bold">what3words:</span> <span id="p2W3w" class="font-mono text-[6.5pt]">-</span></p>
+            </div>
+            <div class="space-y-0.5">
+              <span class="font-bold block text-[6.5pt]">Rödlistade arter & observationer:</span>
+              <p id="p2Artfynd" class="italic text-[6.5pt] leading-tight text-gray-800">Inga noterade</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fotokollage Sektion -->
+        <div>
+          <div class="flex justify-between items-center border-b border-gray-400 pb-0.5 mb-1.5">
+            <h3 class="font-black text-[8pt] uppercase">Bilddokumentation & Fotokollage (<span id="p2PhotoCount">0 foton</span>)</h3>
+            <span class="text-[6.5pt] text-gray-600">Liggande layout optimerad för max 2 sidor vid 1–3 foton</span>
+          </div>
+
           <div id="p2PhotoCollage"></div>
         </div>
 
@@ -1422,723 +1471,21 @@
   <!-- JAVASCRIPT APP ENGINE -->
   <script>
     /* =====================================================================
-       1. DATA FÖR POPUP-MODALER ("LÄS MER")
-       ===================================================================== */
-    const infoTexts = {
-      huvud: {
-        title: "Administrativ registrering & Geodata",
-        body: `<p><strong>Träd-UUID:</strong> Ett unikt identifikationsnummer (Universally Unique Identifier) säkerställer att trädets fältanteckningar och foton kan länkas till databaser utan dubblettkonflikter.</p>
-               <p><strong>Artportalen:</strong> När rutan kryssas i avses att observationen ska föras in i Artportalen som skarp naturvårdsdata för länsstyrelser och kommuner.</p>`
-      },
-      foto: {
-        title: "Fotodokumentation av skyddsvärda träd",
-        body: `<p>Bilder komprimeras automatiskt i webbläsaren för snabb prestanda i fält.</p>
-               <p><strong>Viktiga vinklar att fotografera:</strong></p>
-               <ul class="list-disc pl-5 space-y-1">
-                 <li><em>Helträd (Habitus):</em> Visar trädets form, krona och omgivande konkurrens.</li>
-                 <li><em>Stamhåligheter & Mulm:</em> Detaljfoto på hålöppningar och eventuell trämulm.</li>
-                 <li><em>Svampkroppar:</em> Tickor och lavar för artbestämning.</li>
-               </ul>`
-      },
-      miljo: {
-        title: "Punkt 4: Växtmiljö och omgivning",
-        body: `<p>Trädets omgivning ger avgörande information om dess historiska ekologi och framtida bevarandeförutsättningar.</p>
-               <p>Många av Sveriges skyddsvärda ekar härstammar från ett öppet ängs- eller hagmarkslandskap. När dessa granplanteras eller växer igen hotas ljuskrävande lavar och insekter av beskuggning.</p>`
-      },
-      tradslag: {
-        title: "Punkt 5: Trädslag & Ädellöv",
-        body: `<p>Eken (Quercus robur / petraea) hyser över 1 000 associerade arter i Sverige, varav hundratals är rödlistade vedinsekter. Andra skyddsvärda arter som lind, alm och ask har egna unika ekologiska nischer men drabbas av almsjuka och askskottsjuka.</p>`
-      },
-      omkrets: {
-        title: "Punkt 6: Stamomkrets & Jätteträd",
-        body: `<p>Enligt Naturvårdsverkets definition betraktas ett lövträd som ett <strong>jätteträd</strong> om dess stamomkrets i brösthöjd (1,3 m) är <strong>minst 3,14 meter</strong>, vilket motsvarar en diameter på minst 1,0 meter.</p>
-               <p>Jätteträd har utvecklat tjock bark, grenhåligheter och har ofta haft en obruten trädkontinuitet i hundratals år.</p>`
-      },
-      tradform: {
-        title: "Punkt 7: Trädform & Hamling",
-        body: `<p><strong>Hamling:</strong> En historisk skötselmetod där grenar skördades som lövfoder till djuren. Hamlade träd åldras långsammare, utvecklar håligheter tidigare och har ofta extraordinärt höga naturvärden.</p>
-               <p><strong>Förvuxna hamlingsträd:</strong> Träd som tidigare hamlats men lämnats orörda riskerar att fläkas sönder på grund av tung övervikt i krongrenarna.</p>`
-      },
-      position: {
-        title: "Punkt 8: Trädets ställning",
-        body: `<p>Ett lutande eller knäckt träd kan leva i decennier och skapa unika mikromiljöer. Även helt liggande träd fortsätter att vara biologiska hotspots under nedbrytningen.</p>`
-      },
-      vitalitet: {
-        title: "Punkt 9: Trädstatus & Vitalitet",
-        body: `<p>Ett gammalt träd kan se "döende" ut med topptorra och döda grenar utan att vara sjukt – det är en naturlig del av trädets åldrandeprocess (retrenchment) där kronan minskas för att anpassas till stammens kärlsträngar.</p>`
-      },
-      halighet: {
-        title: "Punkt 10: Stamhålighet (Stadium 1–4)",
-        body: `<p>Illustrationerna är framtagna av biolog Nicklas Jansson och visar hålighetens utveckling:</p>
-               <ul class="list-disc pl-5 space-y-1">
-                 <li><strong>Stadium 1:</strong> Intakt stam utan håligheter.</li>
-                 <li><strong>Stadium 2:</strong> Ytlig skada i barken, röta har börjat få fäste.</li>
-                 <li><strong>Stadium 3:</strong> Djup hålighet med kontakt till centralved och mulmbildning.</li>
-                 <li><strong>Stadium 4:</strong> Helt ihålig cylinder/pip. Trädet hålls uppe av den yttre levande splintveden.</li>
-               </ul>`
-      },
-      grenhal: {
-        title: "Punkt 11: Grenhål",
-        body: `<p>Hål i grenar (>5 cm) bildas ofta när grenar bryts av snö eller vind. Dessa hål samlar vatten (fytotelmata) och bildar unika livsmiljöer för specialiserade tvåvingar och skalbaggar.</p>`
-      },
-      dodkrona: {
-        title: "Punkt 12: Död ved i kronan",
-        body: `<p>Solbelyst död ved i trädkronan är ett av de mest artrika och samtidigt mest hotade substraten i det moderna skogs- och kulturlandskapet.</p>`
-      },
-      dodmark: {
-        title: "Punkt 13: Liggande död ved",
-        body: `<p>Död ved på marken har en högre och jämnare fukthalt än krongrenar, vilket gynnar marklevande vedskalbaggar, marksvampar och mossor.</p>`
-      },
-      savflode: {
-        title: "Punkt 14: Kåd- och Savflöden",
-        body: `<p>Savflöden uppstår när insekter eller svampar skadar trädets kärl. Den sockerrika saven lockar till sig fjärilar, skalbaggar, bålgetingar och andra insekter.</p>`
-      },
-      rota: {
-        title: "Punkt 15: Röta och Mulm",
-        body: `<p><strong>Vitröta:</strong> Svampar bryter ned både cellulosa och lignin, vilket gör veden vit, trådig och mjuk.</p>
-               <p><strong>Brunröta:</strong> Svampar bryter ned cellulosa men lämnar ligninet kvar, vilket gör att veden spricker upp i bruna tärningsformade bitar.</p>
-               <p><strong>Mulm:</strong> Det bruna, jordliknande pulver som samlas i håligheter. Består av nedbruten ved, insektsspillning, svampmycel och fågelbon. Är livsmiljö för den hotade läderbaggen (Osmoderma eremita).</p>`
-      },
-      pavaxt: {
-        title: "Punkt 16: Påväxt (Kryptogamer)",
-        body: `<p>Grov bark på gamla ekar har ofta ett neutralt till svagt surt pH och en fuktighetsgrad som hyser sällsynta lavar som lunglav, gulpudrad spiklav och gammeleksslav.</p>`
-      },
-      fauna: {
-        title: "Punkt 17: Faunaindikationer",
-        body: `<p>Gnagmjöl nedanför stamöppningar avslöjar aktivitet av vedlevande insekter. Bohål kan nyttjas av kattuggla, hålduvor, skogsduva eller fladdermöss.</p>`
-      },
-      habitat: {
-        title: "Punkt 18: Habitatvärdering",
-        body: `<p>Helhetsbedömning av trädets förmåga att härbärgera biologisk mångfald baserat på mikromiljöer som hål, mulm, död ved och epifyter.</p>`
-      },
-      landskap: {
-        title: "Punkt 19: Landskapliga värden",
-        body: `<p>Trädets visuella och kulturhistoriska roll i landskapet. Ofta solitärer på åkrar, i herrgårdsmiljöer eller gamla alléer.</p>`
-      },
-      hot: {
-        title: "Punkt 20: Hotbild",
-        body: `<p>De vanligaste hoten mot gamla träd i Sverige är igenväxning av gran och sly (beskuggning), markkompaktering från maskiner, fysiska skador vid vägbyggen samt brist på föryngring i landskapet.</p>`
-      }
-    };
-
-    function showInfo(key) {
-      const item = infoTexts[key];
-      if (!item) return;
-      document.getElementById('modalTitle').innerText = item.title;
-      document.getElementById('modalBody').innerHTML = item.body;
-      document.getElementById('infoModal').classList.remove('hidden');
-    }
-
-    function closeInfoModal() {
-      document.getElementById('infoModal').classList.add('hidden');
-    }
-
-    /* =====================================================================
-       2. UUID & DATUM
-       ===================================================================== */
-    function generateUUID() {
-      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-        const r = Math.random() * 16 | 0;
-        const v = c === 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-      });
-    }
-
-    function refreshUUID() {
-      document.getElementById('treeUuid').value = generateUUID();
-    }
-
-    function copyUUID() {
-      const uuidInput = document.getElementById('treeUuid');
-      uuidInput.select();
-      uuidInput.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        alert("UUID kopierat: " + uuidInput.value);
-      } catch (err) {
-        prompt("Kopiera detta UUID:", uuidInput.value);
-      }
-    }
-
-    /* =====================================================================
-       3. DIAMETERBERÄKNING & JÄTTETRÄD
-       ===================================================================== */
-    function calculateDiameter(circumferenceCm) {
-      const c = parseFloat(circumferenceCm);
-      const display = document.getElementById('diameterDisplay');
-      const badge = document.getElementById('giantTreeBadge');
-
-      if (!isNaN(c) && c > 0) {
-        const d = (c / Math.PI).toFixed(1);
-        display.innerText = `${d} cm`;
-
-        if (c >= 314) {
-          badge.classList.remove('hidden');
-        } else {
-          badge.classList.add('hidden');
-        }
-      } else {
-        display.innerText = "-";
-        badge.classList.add('hidden');
-      }
-    }
-
-    /* =====================================================================
-       4. GPS & SVENSK STANDARD (SWEREF 99 TM)
-       ===================================================================== */
-    function wgs84ToSweref99TM(latDeg, lonDeg) {
-      const a = 6378137.0;
-      const f = 1.0 / 298.257222101;
-      const e2 = f * (2.0 - f);
-      const k0 = 0.9996;
-      const lon0Deg = 15.0;
-      const falseNorthing = 0.0;
-      const falseEasting = 500000.0;
-
-      const deg2rad = Math.PI / 180.0;
-      const phi = latDeg * deg2rad;
-      const lambda = lonDeg * deg2rad;
-      const lambda0 = lon0Deg * deg2rad;
-      const deltaLambda = lambda - lambda0;
-
-      const n = f / (2.0 - f);
-      const A = (a / (1.0 + n)) * (1.0 + (n*n)/4.0 + (n*n*n*n)/64.0);
-
-      const alpha1 = (1.0/2.0)*n - (2.0/3.0)*(n*n) + (5.0/16.0)*(n*n*n);
-      const alpha2 = (13.0/48.0)*(n*n) - (3.0/5.0)*(n*n*n);
-      const alpha3 = (61.0/240.0)*(n*n*n);
-
-      const sinPhi = Math.sin(phi);
-      const eSinPhi = Math.sqrt(e2) * sinPhi;
-      const psi = Math.log(Math.tan(Math.PI/4.0 + phi/2.0)) - 
-                  (Math.sqrt(e2)/2.0) * Math.log((1.0 + eSinPhi)/(1.0 - eSinPhi));
-
-      const xiPrime = Math.atan2(Math.sinh(psi), Math.cos(deltaLambda));
-      const etaPrime = Math.atanh(Math.sin(deltaLambda) / Math.cosh(psi));
-
-      const xi = xiPrime + 
-                 alpha1 * Math.sin(2.0 * xiPrime) * Math.cosh(2.0 * etaPrime) +
-                 alpha2 * Math.sin(4.0 * xiPrime) * Math.cosh(4.0 * etaPrime) +
-                 alpha3 * Math.sin(6.0 * xiPrime) * Math.cosh(6.0 * etaPrime);
-
-      const eta = etaPrime + 
-                  alpha1 * Math.cos(2.0 * xiPrime) * Math.sinh(2.0 * etaPrime) +
-                  alpha2 * Math.cos(4.0 * xiPrime) * Math.sinh(4.0 * etaPrime) +
-                  alpha3 * Math.cos(6.0 * xiPrime) * Math.sinh(6.0 * etaPrime);
-
-      const northing = Math.round(k0 * A * xi + falseNorthing);
-      const easting = Math.round(k0 * A * eta + falseEasting);
-
-      return { n: northing, e: easting };
-    }
-
-    function onWgsInput() {
-      const lat = parseFloat(document.getElementById('wgsLat').value);
-      const lon = parseFloat(document.getElementById('wgsLon').value);
-      if (!isNaN(lat) && !isNaN(lon) && lat >= 50 && lat <= 72 && lon >= 8 && lon <= 26) {
-        const sweref = wgs84ToSweref99TM(lat, lon);
-        document.getElementById('swerefN').value = sweref.n;
-        document.getElementById('swerefE').value = sweref.e;
-        document.getElementById('w3wLink').href = `https://what3words.com/${lat},${lon}`;
-        document.getElementById('gpsStatus').innerText = `SWEREF 99 TM beräknat från manuellt inmatad GPS: N ${sweref.n}, E ${sweref.e}`;
-      }
-    }
-
-    function isRunningInIframe() {
-      try {
-        return window.self !== window.top;
-      } catch (e) {
-        return true;
-      }
-    }
-
-    function openInNewWindow() {
-      window.open(window.location.href, '_blank');
-    }
-
-    function getGPSLocation() {
-      const status = document.getElementById('gpsStatus');
-      const inIframe = isRunningInIframe();
-
-      if (!navigator.geolocation) {
-        status.innerText = "Geolokalisering stöds ej av denna webbläsare.";
-        return;
-      }
-
-      status.innerText = "Söker satelliter och beräknar SWEREF 99 TM...";
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lon = pos.coords.longitude;
-          const acc = Math.round(pos.coords.accuracy);
-
-          document.getElementById('wgsLat').value = lat.toFixed(6);
-          document.getElementById('wgsLon').value = lon.toFixed(6);
-
-          const sweref = wgs84ToSweref99TM(lat, lon);
-          document.getElementById('swerefN').value = sweref.n;
-          document.getElementById('swerefE').value = sweref.e;
-
-          const w3wLink = document.getElementById('w3wLink');
-          w3wLink.href = `https://what3words.com/${lat},${lon}`;
-          status.innerText = `Position hämtad. Noggrannhet: ±${acc} m. Beräknad till SWEREF 99 TM.`;
-        },
-        (err) => {
-          let reason = err.message;
-          if (err.code === 1) { // PERMISSION_DENIED
-            reason = "Tillstånd nekades.";
-          }
-
-          if (inIframe) {
-            status.innerHTML = `<span class="text-amber-800 font-bold">GPS blockeras av Google Sites iframe.</span> Klicka ovan på 'Öppna i egen flik' eller skriv in WGS84-koordinater manuellt.`;
-            document.getElementById('modalTitle').innerText = "GPS blockerad av webbplatsens ram (iframe)";
-            document.getElementById('modalBody').innerHTML = `
-              <p>När webbplatsen är inbäddad i Google Sites blockerar webbläsaren automatiskt GPS-åtkomst av säkerhetsskäl (eftersom inbäddningen saknar behörigheten <code>allow="geolocation"</code>).</p>
-              <div class="bg-amber-50 p-3 rounded-xl border border-amber-300 text-xs">
-                <strong>Så här löser du det:</strong>
-                <ol class="list-decimal pl-5 mt-1 space-y-1">
-                  <li>Klicka på knappen nedan för att öppna inventeringen i en <strong>egen flik</strong> direkt i webbläsaren (då frågar mobilen om GPS-lov).</li>
-                  <li>Eller skriv in latitud och longitud manuellt i fälten – appen konverterar då automatiskt till <strong>SWEREF 99 TM</strong>.</li>
-                </ol>
-              </div>
-            `;
-            document.getElementById('modalActions').innerHTML = `
-              <button type="button" onclick="openInNewWindow()" class="px-4 py-2 bg-amberwood-700 text-white rounded-xl text-xs font-bold">Öppna i egen flik</button>
-              <button type="button" onclick="closeInfoModal()" class="px-4 py-2 bg-bark-800 text-white rounded-xl text-xs font-bold">Stäng</button>
-            `;
-            document.getElementById('infoModal').classList.remove('hidden');
-          } else {
-            status.innerText = "Kunde ej hämta GPS: " + reason;
-          }
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-      );
-    }
-
-    /* =====================================================================
-       5. KAMERA & BILDHANTERING MED KLIENTKOMPRIMERING
-       ===================================================================== */
-    let capturedPhotos = [];
-
-    function handlePhotoCapture(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const category = document.getElementById('photoCategorySelect').value;
-      const reader = new FileReader();
-
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          let width = img.width;
-          let height = img.height;
-          const maxDim = 1280;
-
-          if (width > height && width > maxDim) {
-            height = Math.round((height * maxDim) / width);
-            width = maxDim;
-          } else if (height > maxDim) {
-            width = Math.round((width * maxDim) / height);
-            height = maxDim;
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
-
-          const photoObj = {
-            id: 'photo_' + Date.now(),
-            category: category,
-            dataUrl: compressedDataUrl,
-            timestamp: new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })
-          };
-
-          capturedPhotos.push(photoObj);
-          renderPhotoGallery();
-          event.target.value = "";
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function removePhoto(photoId) {
-      capturedPhotos = capturedPhotos.filter(p => p.id !== photoId);
-      renderPhotoGallery();
-    }
-
-    function renderPhotoGallery() {
-      const grid = document.getElementById('photoGrid');
-      const countDisplay = document.getElementById('photoCountDisplay');
-      countDisplay.innerText = capturedPhotos.length;
-
-      if (capturedPhotos.length === 0) {
-        grid.innerHTML = `
-          <div id="emptyPhotoNotice" class="col-span-full py-6 text-center text-xs text-bark-500 font-serif italic bg-bark-50/70 border border-dashed border-bark-300 rounded-2xl">
-            Inga bilder tagna ännu. Använd kameraknappen ovan för att dokumentera trädet.
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = capturedPhotos.map((p, idx) => `
-        <div class="relative group rounded-2xl overflow-hidden border border-bark-200 bg-white shadow-sm flex flex-col">
-          <div class="relative w-full h-32 bg-bark-100 overflow-hidden">
-            <img src="${p.dataUrl}" alt="${p.category}" class="w-full h-full object-cover">
-            <button type="button" onclick="removePhoto('${p.id}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-bark-900/80 text-white flex items-center justify-center text-xs hover:bg-red-700 transition" title="Ta bort foto">✕</button>
-          </div>
-          <div class="p-2 text-[11px] leading-tight flex-1 flex flex-col justify-between">
-            <span class="font-bold text-bark-900 truncate block">${idx + 1}. ${p.category}</span>
-            <span class="text-bark-500 text-[10px] font-mono mt-1">Kl ${p.timestamp}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    /* =====================================================================
-       6. DATA-EXTRAKTION, LAGRING & JSON-EXPORT
-       ===================================================================== */
-    function getFormDataObject() {
-      const getRadio = (name) => {
-        const checked = document.querySelector(`input[name="${name}"]:checked`);
-        return checked ? checked.value : "";
-      };
-
-      const getCheckboxes = (name) => {
-        return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
-      };
-
-      return {
-        uuid: document.getElementById('treeUuid').value,
-        name: document.getElementById('invName').value,
-        date: document.getElementById('invDate').value,
-        area: document.getElementById('invArea').value,
-        artportalen_kryss: document.getElementById('invArtportalKryss').checked,
-        coordinates: {
-          sweref_n: document.getElementById('swerefN').value,
-          sweref_e: document.getElementById('swerefE').value,
-          wgs84_lat: document.getElementById('wgsLat').value,
-          wgs84_lon: document.getElementById('wgsLon').value,
-          what3words: document.getElementById('w3wAddress').value
-        },
-        miljo: getCheckboxes('miljo'),
-        miljo_annat: document.getElementById('miljoAnnat').value,
-        tradslag: getRadio('tradslag'),
-        tradslag_annat: document.getElementById('tradslagAnnat').value,
-        omkrets_intervall: getRadio('omkretsIntervall'),
-        tradform: getRadio('tradform'),
-        position: getRadio('position'),
-        vitalitet: getRadio('vitalitet'),
-        hal_finns: getRadio('halFinns'),
-        halstadium: getRadio('halstadium'),
-        grenhal: getRadio('grenhal'),
-        dod_ved_krona: getRadio('dodVedKrona'),
-        dod_ved_mark: getRadio('dodVedMark'),
-        savflode: getRadio('savflode'),
-        vitrota: getRadio('vitrota'),
-        brunrota: getRadio('brunrota'),
-        mulm: getRadio('mulm'),
-        pavaxt: getCheckboxes('pavaxt'),
-        fauna: getCheckboxes('fauna'),
-        vardering: {
-          habitat_beskrivning: document.getElementById('habitatBeskrivning').value,
-          habitat_klass: getRadio('habitatKlass'),
-          landskap_beskrivning: document.getElementById('landskapBeskrivning').value,
-          landskap_klass: getRadio('landskapKlass'),
-          hot_beskrivning: document.getElementById('hotBeskrivning').value,
-          hot_klass: getRadio('hotKlass')
-        },
-        frivilliga_nyanser_ej_vetree: {
-          omkrets_exakt_cm: document.getElementById('omkretsExaktCm').value,
-          kronvitalitet_procent: document.getElementById('kronvitalitetProcent').value,
-          roloff_klass: document.getElementById('roloffKlass').value,
-          hal_placering: getCheckboxes('halPlacering'),
-          mulm_volym_liter: document.getElementById('mulmVolymLiter').value,
-          artfynd_fritext: document.getElementById('artfyndFritext').value
-        },
-        photos: capturedPhotos.map(p => ({ category: p.category, timestamp: p.timestamp }))
-      };
-    }
-
-    function saveToLocalStorage() {
-      const data = getFormDataObject();
-      localStorage.setItem('vetree_draft_' + data.uuid, JSON.stringify(data));
-      localStorage.setItem('vetree_last_active_uuid', data.uuid);
-      alert("Utkast sparat lokalt i webbläsaren med UUID: " + data.uuid);
-    }
-
-    function loadFromLocalStorage() {
-      const lastUuid = localStorage.getItem('vetree_last_active_uuid');
-      if (!lastUuid) {
-        alert("Inga tidigare sparade utkast hittades i denna webbläsare.");
-        return;
-      }
-      const raw = localStorage.getItem('vetree_draft_' + lastUuid);
-      if (!raw) return;
-      const data = JSON.parse(raw);
-
-      document.getElementById('treeUuid').value = data.uuid || generateUUID();
-      document.getElementById('invName').value = data.name || "";
-      document.getElementById('invDate').value = data.date || "";
-      document.getElementById('invArea').value = data.area || "";
-      document.getElementById('invArtportalKryss').checked = !!data.artportalen_kryss;
-
-      if (data.coordinates) {
-        document.getElementById('swerefN').value = data.coordinates.sweref_n || "";
-        document.getElementById('swerefE').value = data.coordinates.sweref_e || "";
-        document.getElementById('wgsLat').value = data.coordinates.wgs84_lat || "";
-        document.getElementById('wgsLon').value = data.coordinates.wgs84_lon || "";
-        document.getElementById('w3wAddress').value = data.coordinates.what3words || "";
-      }
-
-      alert("Utkast inläst från lokal webbläsarlagring.");
-    }
-
-    function exportJSON() {
-      const data = getFormDataObject();
-      data.captured_photos_full = capturedPhotos;
-      const jsonStr = JSON.stringify(data, null, 2);
-
-      let downloadTriggered = false;
-      try {
-        const blob = new Blob([jsonStr], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `VETree_${data.tradslag || 'Trad'}_${data.uuid.substring(0,8)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-        downloadTriggered = true;
-      } catch (e) {
-        downloadTriggered = false;
-      }
-
-      // Om sidan ligger i Google Sites iframe kan filnedladdning blockeras tyst.
-      // Vi öppnar därför också modalen med kopieringsmöjlighet som garanti.
-      document.getElementById('modalTitle').innerText = "Exportera JSON-data";
-      document.getElementById('modalBody').innerHTML = `
-        <p class="text-xs text-bark-700">${downloadTriggered ? 'Nedladdningsförsök startat. Om filen inte sparades automatiskt (p.g.a. Google Sites begränsningar) kan du kopiera JSON-datan direkt nedan:' : 'Webbläsaren blockerade direkt filnedladdning. Kopiera datan direkt härifrån:'}</p>
-        <textarea id="jsonOutputArea" readonly class="w-full h-44 bg-bark-50 border border-bark-300 rounded-xl p-2 font-mono text-[11px] text-bark-900 select-all"></textarea>
-      `;
-      document.getElementById('modalActions').innerHTML = `
-        <button type="button" onclick="copyJsonText()" class="px-4 py-2 bg-moss-700 hover:bg-moss-600 text-white rounded-xl text-xs font-bold">Kopiera till urklipp</button>
-        <button type="button" onclick="closeInfoModal()" class="px-4 py-2 bg-bark-800 text-white rounded-xl text-xs font-bold">Stäng</button>
-      `;
-      document.getElementById('infoModal').classList.remove('hidden');
-      document.getElementById('jsonOutputArea').value = jsonStr;
-    }
-
-    function copyJsonText() {
-      const ta = document.getElementById('jsonOutputArea');
-      ta.select();
-      ta.setSelectionRange(0, 999999);
-      try {
-        document.execCommand('copy');
-        alert("JSON-data har kopierats till urklipp!");
-      } catch (err) {
-        prompt("Kopiera JSON härifrån:", ta.value);
-      }
-    }
-
-    /* =====================================================================
-       7. HYPOTETISKT EXEMPEL (Komplett testscenario med en jätteek)
-       ===================================================================== */
-    function createMockPhotoDataUrl(label, color1, color2, iconType) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 640;
-      canvas.height = 480;
-      const ctx = canvas.getContext('2d');
-
-      // Bakgrund
-      const grad = ctx.createLinearGradient(0, 0, 0, 480);
-      grad.addColorStop(0, color1);
-      grad.addColorStop(1, color2);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 640, 480);
-
-      // Dekorativa ringar
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
-      ctx.lineWidth = 3;
-      for (let r = 50; r < 400; r += 45) {
-        ctx.beginPath();
-        ctx.arc(320, 240, r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Illustration
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      if (iconType === 'tree') {
-        ctx.beginPath();
-        ctx.moveTo(320, 90);
-        ctx.lineTo(440, 280);
-        ctx.lineTo(350, 280);
-        ctx.lineTo(350, 390);
-        ctx.lineTo(290, 390);
-        ctx.lineTo(290, 280);
-        ctx.lineTo(200, 280);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        // Hålighet / mulm
-        ctx.beginPath();
-        ctx.ellipse(320, 240, 110, 150, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#251b12";
-        ctx.fill();
-        ctx.lineWidth = 8;
-        ctx.strokeStyle = "#ac9573";
-        ctx.stroke();
-      }
-
-      // Textbricka
-      ctx.fillStyle = "rgba(20, 14, 9, 0.75)";
-      ctx.fillRect(20, 400, 600, 60);
-      ctx.fillStyle = "#f8eed4";
-      ctx.font = "bold 20px sans-serif";
-      ctx.fillText(label, 35, 438);
-
-      return canvas.toDataURL('image/jpeg', 0.85);
-    }
-
-    function loadHypotheticalExample() {
-      // Sätt fälthuvud
-      document.getElementById('invName').value = "Anna Lindqvist (Naturvårdskonsult)";
-      document.getElementById('invDate').value = new Date().toISOString().split('T')[0];
-      document.getElementById('invArea').value = "Djurgården, Rosendals Hage 1:2";
-      document.getElementById('invArtportalKryss').checked = true;
-
-      // Koordinater (Rosendalsek i Stockholm)
-      const lat = 59.328450;
-      const lon = 18.118910;
-      document.getElementById('wgsLat').value = lat.toFixed(6);
-      document.getElementById('wgsLon').value = lon.toFixed(6);
-      const sweref = wgs84ToSweref99TM(lat, lon);
-      document.getElementById('swerefN').value = sweref.n;
-      document.getElementById('swerefE').value = sweref.e;
-      document.getElementById('w3wAddress').value = "///visdom.ekbacke.mulm";
-      document.getElementById('w3wLink').href = `https://what3words.com/${lat},${lon}`;
-      document.getElementById('gpsStatus').innerText = "Exempelkoordinater laddade: SWEREF 99 TM N " + sweref.n + ", E " + sweref.e;
-
-      // 4. Miljö (Hage/bete, Park)
-      document.querySelectorAll('input[name="miljo"]').forEach(cb => {
-        cb.checked = (cb.value === "Hage/bete" || cb.value === "Park");
-      });
-      document.getElementById('miljoAnnat').value = "";
-
-      // 5. Trädslag (Ek)
-      const ekRadio = document.querySelector('input[name="tradslag"][value="Ek"]');
-      if (ekRadio) ekRadio.checked = true;
-
-      // 6. Omkrets (421 - 600 cm)
-      const omkretsRadio = document.querySelector('input[name="omkretsIntervall"][value="421 - 600 cm"]');
-      if (omkretsRadio) omkretsRadio.checked = true;
-      document.getElementById('omkretsExaktCm').value = "485";
-      calculateDiameter(485);
-
-      // 7. Trädform (Hamlat, ej brutet på länge)
-      const formRadio = document.querySelector('input[name="tradform"][value="Hamlat träd, ej brutet på länge"]');
-      if (formRadio) formRadio.checked = true;
-
-      // 8. Ställning (Stående)
-      const posRadio = document.querySelector('input[name="position"][value="Stående"]');
-      if (posRadio) posRadio.checked = true;
-
-      // 9. Vitalitet (Levande)
-      const vitRadio = document.querySelector('input[name="vitalitet"][value="Levande"]');
-      if (vitRadio) vitRadio.checked = true;
-      document.getElementById('kronvitalitetProcent').value = "60";
-      document.getElementById('roloffKlass').value = "Fas 1: Degenerering (Lätt försvagad)";
-
-      // 10. Stamhålighet (Ja, Stadium 3)
-      const halJa = document.querySelector('input[name="halFinns"][value="Ja"]');
-      if (halJa) halJa.checked = true;
-      const stadium3 = document.querySelector('input[name="halstadium"][value="Stadium 3"]');
-      if (stadium3) stadium3.checked = true;
-
-      // Hålplacering & mulmvolym
-      document.querySelectorAll('input[name="halPlacering"]').forEach(cb => {
-        cb.checked = (cb.value === "Bas/Rotben" || cb.value === "Stam");
-      });
-      document.getElementById('mulmVolymLiter').value = "25 - 100 liter (flera hinkar)";
-
-      // 11 - 15 Struktur & Rötor
-      const setRadio = (name, val) => {
-        const r = document.querySelector(`input[name="${name}"][value="${val}"]`);
-        if (r) r.checked = true;
-      };
-      setRadio('grenhal', 'Ja');
-      setRadio('dodVedKrona', 'Ja');
-      setRadio('dodVedMark', 'Ja');
-      setRadio('savflode', 'Ja');
-      setRadio('vitrota', 'Nej');
-      setRadio('brunrota', 'Ja');
-      setRadio('mulm', 'Ja');
-
-      // 16. Påväxt (Tickor/skinn, Lavar, Mossor)
-      document.querySelectorAll('input[name="pavaxt"]').forEach(cb => {
-        cb.checked = (cb.value === "Tickor/skinn" || cb.value === "Lavar" || cb.value === "Mossor");
-      });
-
-      // 17. Faunaindikationer (Gnagmjöl, Bohål fåglar, Fladdermushål)
-      document.querySelectorAll('input[name="fauna"]').forEach(cb => {
-        cb.checked = (cb.value === "Gnagmjöl/hål insekter" || cb.value === "Bohål fåglar" || cb.value === "Fladdermushål");
-      });
-
-      // Rödlistade arter
-      document.getElementById('artfyndFritext').value = "Läderbagge (Osmoderma eremita) indikerad via spillning i mulm. Oxtungssvamp (Fistulina hepatica) vid stambasen samt rikligt med gammeleksslav (Lecanactis abietina) på skrovlig bark.";
-
-      // 18 - 20 Värdering
-      document.getElementById('habitatBeskrivning').value = "Exceptionellt värdefull solitär jätteek med 50+ liter mulm, solbelyst död ved och dokumenterad förekomst av signal- och rödlistearter.";
-      setRadio('habitatKlass', 'Mycket höga');
-
-      document.getElementById('landskapBeskrivning').value = "Karaktärsträd och historisk vårdträdssolitär i öppen herrgårdspark med stort allmänt rekreationsvärde.";
-      setRadio('landskapKlass', 'Mycket höga');
-
-      document.getElementById('hotBeskrivning').value = "Begynnande beskuggning från omgivande uppväxande lönnsly samt markpackning från besökarstigar.";
-      setRadio('hotKlass', 'Måttliga');
-
-      // Skapa två syntetiska fältbilder
-      capturedPhotos = [
-        {
-          id: 'photo_demo_1',
-          category: 'Hela trädet (Habitus)',
-          dataUrl: createMockPhotoDataUrl("Jätteek – Habitus & Krona (485 cm omkrets)", "#2d4b2a", "#140e09", "tree"),
-          timestamp: "10:15"
-        },
-        {
-          id: 'photo_demo_2',
-          category: 'Mulm / Central röta',
-          dataUrl: createMockPhotoDataUrl("Stamhålighet Stadium 3 med mulm & brunröta", "#5e4933", "#251b12", "cavity"),
-          timestamp: "10:22"
-        }
-      ];
-
-      renderPhotoGallery();
-      alert("Hypotetiskt exempel på en skyddsvärd jätteek har laddats! Du kan nu klicka på 'Generera PDF' för att se ett 2-sidigt utskriftsresultat med fotokollage.");
-    }
-
-    /* =====================================================================
-       7. DEDIKERAD UTSKRIFTSMOTOR FÖR A4 (MEDIA PRINT)
+       7. DEDIKERAD UTSKRIFTSMOTOR FÖR A4 LIGGANDE (LANDSCAPE)
        ===================================================================== */
     function renderCheckbox(checked, label) {
-      return `<span class="inline-flex items-center gap-1">${checked ? '<span class="inline-block w-3 h-3 text-center leading-3 border border-slate-800 bg-slate-900 text-white font-bold text-[7pt]">✓</span>' : '<span class="inline-block w-3 h-3 border border-slate-400"></span>'} <span>${label}</span></span>`;
+      return `<span class="inline-flex items-center gap-1">${checked ? '<span class="inline-block w-2.5 h-2.5 text-center leading-[9px] border border-black bg-black text-white font-bold text-[5.5pt]">✓</span>' : '<span class="inline-block w-2.5 h-2.5 border border-black bg-white"></span>'} <span>${label}</span></span>`;
     }
 
     function renderRadio(checked, label) {
-      return `<span class="inline-flex items-center gap-1">${checked ? '<span class="inline-block w-3 h-3 text-center leading-3 rounded-full border border-slate-800 bg-slate-900 text-white font-bold text-[7pt]">✓</span>' : '<span class="inline-block w-3 h-3 rounded-full border border-slate-400"></span>'} <span class="${checked ? 'font-bold text-slate-900' : ''}">${label}</span></span>`;
+      return `<span class="inline-flex items-center gap-1">${checked ? '<span class="inline-block w-2.5 h-2.5 text-center leading-[9px] rounded-full border border-black bg-black text-white font-bold text-[5.5pt]">✓</span>' : '<span class="inline-block w-2.5 h-2.5 rounded-full border border-black bg-white"></span>'} <span class="${checked ? 'font-bold text-black' : ''}">${label}</span></span>`;
     }
 
-    function prepareAndPrint() {
+    function syncPrintDocumentData() {
       const data = getFormDataObject();
       const numPhotos = capturedPhotos.length;
 
-      const totalPages = numPhotos < 4 ? 2 : Math.max(2, 1 + Math.ceil(numPhotos / 2));
+      const totalPages = numPhotos < 4 ? 2 : Math.max(2, 1 + Math.ceil(numPhotos / 3));
       document.querySelectorAll('.totalPagesCount').forEach(el => el.innerText = totalPages);
 
       // Sida 1 Fälthuvud
@@ -2149,19 +1496,19 @@
       
       const coordsText = (data.coordinates.sweref_n && data.coordinates.sweref_e)
         ? `N: ${data.coordinates.sweref_n}, E: ${data.coordinates.sweref_e}`
-        : (data.coordinates.wgs84_lat ? `${data.coordinates.wgs84_lat}, ${data.coordinates.wgs84_lon}` : '-');
+        : (data.coordinates.wgs84_lat ? `WGS84: ${data.coordinates.wgs84_lat}, ${data.coordinates.wgs84_lon}` : '-');
       document.getElementById('p1Coords').innerText = coordsText;
       document.getElementById('p1ArtportalKryss').innerText = data.artportalen_kryss ? 'X' : '';
 
-      // 4. Miljö
+      // 4. Miljö (14 alternativ)
       const miljoOpts = ["Allé", "Hage/bete", "Stadsmiljö", "Park", "F.d. odling / inäga", "Väg", "Vall / odling", "Tomt", "Skog", "Hällmark", "Kustnära / ö", "Trädgård", "Våtmark / hagmark"];
       document.getElementById('p1MiljoGrid').innerHTML = miljoOpts.map(opt => renderCheckbox(data.miljo.includes(opt), opt)).join('');
-      document.getElementById('p1MiljoAnnat').innerText = data.miljo_annat ? `Annat: ${data.miljo_annat}` : '';
+      document.getElementById('p1MiljoAnnat').innerText = data.miljo_annat || '____________________';
 
-      // 5. Trädslag
-      const tradOpts = ["Ek", "Bok", "Ask", "Alm", "Lind", "Skogslönn", "Avenbok", "Sälg", "Tall", "Gran", "Naverlönn", "Hagtorn", "Rönn", "Skogsapel", "Äkta kastanj"];
+      // 5. Trädslag (15 alternativ)
+      const tradOpts = ["Alm", "Ask", "Avenbok", "Bok", "Ek", "Gran", "Hagtorn", "Lind", "Naverlönn", "Rönn", "Skogsapel", "Skogslönn", "Sälg", "Tall", "Äkta kastanj"];
       document.getElementById('p1TradslagGrid').innerHTML = tradOpts.map(opt => renderRadio(data.tradslag === opt, opt)).join('');
-      document.getElementById('p1TradslagAnnat').innerText = data.tradslag_annat ? `Annat trädslag: ${data.tradslag_annat}` : '';
+      document.getElementById('p1TradslagAnnat').innerText = data.tradslag_annat || '____________________';
 
       // 6. Omkrets
       const omkretsOpts = ["under 250 cm", "251 - 300 cm", "301 - 350 cm", "351 - 420 cm", "421 - 600 cm", "över 601 cm"];
@@ -2186,9 +1533,9 @@
       for (let i = 1; i <= 4; i++) {
         const box = document.getElementById(`p1SvgBox${i}`);
         if (data.halstadium === `Stadium ${i}`) {
-          box.className = "border-2 border-slate-900 bg-slate-100 rounded p-1 font-bold shadow-sm";
+          box.className = "border-2 border-black bg-gray-100 p-0.5 font-bold shadow-sm";
         } else {
-          box.className = "border border-slate-200 rounded p-1 opacity-70";
+          box.className = "border border-black bg-white p-0.5 opacity-80";
         }
       }
 
@@ -2211,13 +1558,13 @@
 
       // 18 - 20 Värdering
       const klasser = ["Mycket höga", "Höga", "Måttliga", "Låga", "Inga"];
-      document.getElementById('p1HabBeskr').innerText = data.vardering.habitat_beskrivning || 'Ej specificerad';
+      document.getElementById('p1HabBeskr').innerText = data.vardering.habitat_beskrivning || '';
       document.getElementById('p1HabKlass').innerHTML = klasser.map(k => renderRadio(data.vardering.habitat_klass === k, k)).join('');
 
-      document.getElementById('p1LandBeskr').innerText = data.vardering.landskap_beskrivning || 'Ej specificerad';
+      document.getElementById('p1LandBeskr').innerText = data.vardering.landskap_beskrivning || '';
       document.getElementById('p1LandKlass').innerHTML = klasser.map(k => renderRadio(data.vardering.landskap_klass === k, k)).join('');
 
-      document.getElementById('p1HotBeskr').innerText = data.vardering.hot_beskrivning || 'Inga hot noterade';
+      document.getElementById('p1HotBeskr').innerText = data.vardering.hot_beskrivning || '';
       document.getElementById('p1HotKlass').innerHTML = klasser.map(k => renderRadio(data.vardering.hot_klass === k, k)).join('');
 
       // SIDA 2: Utökade Nyanser
@@ -2230,7 +1577,7 @@
       if (ny.omkrets_exakt_cm && !isNaN(ny.omkrets_exakt_cm)) {
         const diam = Math.round((parseFloat(ny.omkrets_exakt_cm) / Math.PI) * 10) / 10;
         document.getElementById('p2DiameterCalc').innerText = `${diam} cm`;
-        document.getElementById('p2JattetradStatus').innerText = parseFloat(ny.omkrets_exakt_cm) >= 314 ? 'JA (Uppfyller Naturvårdsverkets gräns)' : 'Nej (< 314 cm)';
+        document.getElementById('p2JattetradStatus').innerText = parseFloat(ny.omkrets_exakt_cm) >= 314 ? 'JA (≥ 1,0 m d)' : 'Nej (< 3,14 m)';
       } else {
         document.getElementById('p2DiameterCalc').innerText = '-';
         document.getElementById('p2JattetradStatus').innerText = '-';
@@ -2240,45 +1587,134 @@
       document.getElementById('p2Roloff').innerText = ny.roloff_klass || 'Ej bedömd';
       document.getElementById('p2HalPlacering').innerText = (ny.hal_placering && ny.hal_placering.length > 0) ? ny.hal_placering.join(', ') : 'Ej specificerad';
       document.getElementById('p2MulmVolym').innerText = ny.mulm_volym_liter || 'Ej uppskattad';
+      document.getElementById('p2Sweref').innerText = (data.coordinates.sweref_n && data.coordinates.sweref_e) ? `N: ${data.coordinates.sweref_n}, E: ${data.coordinates.sweref_e}` : 'Ej tillgänglig';
       document.getElementById('p2W3w').innerText = data.coordinates.what3words || 'Ej ifyllt';
-      document.getElementById('p2Artfynd').innerText = ny.artfynd_fritext || 'Inga rödlistade arter eller särnoteringar angivna.';
+      document.getElementById('p2Artfynd').innerText = ny.artfynd_fritext || 'Inga rödlistade arter angivna.';
 
-      // SIDA 2: Fotokollage
+      // SIDA 2: Fotokollage i LIGGANDE format
       const collageContainer = document.getElementById('p2PhotoCollage');
       document.getElementById('p2PhotoCount').innerText = `${numPhotos} foto${numPhotos === 1 ? '' : 'n'}`;
 
       if (numPhotos === 0) {
         collageContainer.innerHTML = `
-          <div class="border border-dashed border-slate-300 rounded p-4 text-center text-slate-400 text-[8pt]">
+          <div class="border border-dashed border-gray-400 p-4 text-center text-gray-500 text-[7pt]">
             Ingen fotodokumentation bifogad för detta trädinventeringsobjekt.
           </div>
         `;
         collageContainer.className = "";
-      } else if (numPhotos < 4) {
-        collageContainer.className = `compact-collage photos-${numPhotos}`;
-        collageContainer.innerHTML = capturedPhotos.map((p, idx) => `
-          <div class="photo-card border border-slate-300 rounded overflow-hidden bg-slate-50 flex flex-col">
-            <img src="${p.dataUrl}" alt="${p.category}" class="w-full bg-slate-200" />
-            <div class="p-1.5 flex justify-between items-center text-[7.5pt] bg-white border-t border-slate-200">
-              <span class="font-bold text-slate-900">${idx + 1}. ${p.category}</span>
-              <span class="text-slate-500 font-mono text-[7pt]">Kl ${p.timestamp}</span>
-            </div>
-          </div>
-        `).join('');
+      } else if (numPhotos === 1) {
+        collageContainer.className = "landscape-collage-1";
+        collageContainer.innerHTML = renderPhotoCardsHtml(capturedPhotos);
+      } else if (numPhotos === 2) {
+        collageContainer.className = "landscape-collage-2";
+        collageContainer.innerHTML = renderPhotoCardsHtml(capturedPhotos);
+      } else if (numPhotos === 3) {
+        collageContainer.className = "landscape-collage-3";
+        collageContainer.innerHTML = renderPhotoCardsHtml(capturedPhotos);
       } else {
-        collageContainer.className = "multi-collage";
-        collageContainer.innerHTML = capturedPhotos.map((p, idx) => `
-          <div class="photo-card border border-slate-300 rounded overflow-hidden bg-slate-50 flex flex-col">
-            <img src="${p.dataUrl}" alt="${p.category}" class="w-full bg-slate-200" />
-            <div class="p-1.5 flex justify-between items-center text-[7.5pt] bg-white border-t border-slate-200">
-              <span class="font-bold text-slate-900">${idx + 1}. ${p.category}</span>
-              <span class="text-slate-500 font-mono text-[7pt]">Kl ${p.timestamp}</span>
-            </div>
+        collageContainer.className = "landscape-collage-multi";
+        collageContainer.innerHTML = renderPhotoCardsHtml(capturedPhotos);
+      }
+    }
+
+    function renderPhotoCardsHtml(photos) {
+      return photos.map((p, idx) => `
+        <div class="photo-card border border-black bg-white flex flex-col overflow-hidden">
+          <img src="${p.dataUrl}" alt="${p.category}" class="w-full bg-gray-100 object-cover" />
+          <div class="p-1 flex justify-between items-center text-[6.5pt] bg-white border-t border-black">
+            <span class="font-bold text-black">${idx + 1}. ${p.category}</span>
+            <span class="text-gray-600 font-mono text-[6pt]">Kl ${p.timestamp}</span>
           </div>
-        `).join('');
+        </div>
+      `).join('');
+    }
+
+    function prepareAndPrint() {
+      syncPrintDocumentData();
+      
+      // Försök direkt utskrift
+      try {
+        window.print();
+      } catch (err) {
+        openPrintInPopup();
+      }
+    }
+
+    function openPrintInPopup() {
+      syncPrintDocumentData();
+      const printHtml = document.getElementById('printDocument').innerHTML;
+
+      const popup = window.open('', '_blank');
+      if (!popup) {
+        alert("Webbläsaren blockerade popup-fönstret. Tillåt popup för denna sida för att exportera PDF.");
+        return;
       }
 
-      window.print();
+      popup.document.open();
+      popup.document.write(`
+        <!DOCTYPE html>
+        <html lang="sv">
+        <head>
+          <meta charset="UTF-8">
+          <title>Blankett Fältövning Skyddsvärda träd – VETree</title>
+          <script src="https://cdn.tailwindcss.com"><\/script>
+          <style>
+            @page {
+              size: A4 landscape;
+              margin: 5mm 8mm;
+            }
+            body {
+              background: white;
+              color: black;
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+              margin: 0;
+              padding: 5mm;
+            }
+            .print-page-1 {
+              page-break-after: always;
+              break-after: page;
+              height: 198mm;
+              max-height: 198mm;
+              box-sizing: border-box;
+              overflow: hidden;
+            }
+            .print-page-2 {
+              page-break-before: always;
+              break-before: page;
+              min-height: 198mm;
+              box-sizing: border-box;
+            }
+            .photo-card {
+              page-break-inside: avoid;
+              break-inside: avoid;
+            }
+            .landscape-collage-1 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+            .landscape-collage-1 img { max-height: 105mm; object-fit: contain; }
+            .landscape-collage-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .landscape-collage-2 img { max-height: 95mm; object-fit: cover; }
+            .landscape-collage-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+            .landscape-collage-3 img { max-height: 90mm; object-fit: cover; }
+            .landscape-collage-multi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .landscape-collage-multi img { max-height: 75mm; object-fit: cover; }
+            @media print {
+              .no-print-bar { display: none !important; }
+              body { padding: 0 !important; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="no-print-bar bg-amber-100 border border-amber-300 p-3 mb-4 rounded-xl flex items-center justify-between text-xs">
+            <span class="font-bold text-amber-950">Liggande A4 Utskriftsvy (VETree)</span>
+            <div class="flex gap-2">
+              <button onclick="window.print()" class="px-4 py-2 bg-slate-900 text-white font-bold rounded-lg shadow hover:bg-slate-800">Skriv ut / Spara som PDF</button>
+              <button onclick="window.close()" class="px-3 py-2 bg-slate-200 text-slate-800 font-bold rounded-lg hover:bg-slate-300">Stäng</button>
+            </div>
+          </div>
+          <div>${printHtml}</div>
+        </body>
+        </html>
+      `);
+      popup.document.close();
     }
 
     /* =====================================================================
