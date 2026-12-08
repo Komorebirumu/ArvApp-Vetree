@@ -591,8 +591,8 @@
               <!-- 14 -->
               <div class="p-3.5 rounded-xl bg-bark-50 border border-bark-200 flex flex-col justify-between gap-2">
                 <div>
-                  <div class="text-xs font-extrabold text-bark-900 font-cinzel">14. Fläkskador / savflöden / vattenhålor</div>
-                  <div class="text-xs text-bark-600 font-serif">Finns det fläkskador, inskärning, kådutslag, savflöden eller vattenfyllda hålor i trädet?</div>
+                  <div class="text-xs font-extrabold text-bark-900 font-cinzel">14. Fläkskador / årbränning / blixtnedslag / savflöden / vattenfyllda fickor</div>
+                  <div class="text-xs text-bark-600 font-serif">Finns det fläkskador, årbränning, blixtnedslag, savflöden eller vattenfyllda fickor i trädet?</div>
                 </div>
                 <div class="flex gap-4">
                   <label class="touch-target flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="radio" name="q14_skador" value="Ja" class="w-4 h-4 text-moss-700"> Ja</label>
@@ -662,9 +662,9 @@
 
           <!-- 18 -->
           <div class="space-y-2">
-            <label for="q18_text" class="block text-xs sm:text-sm font-bold text-bark-900">18. Beskriv trädets habitatsvärden i generella termer:</label>
+            <label for="q18_text" class="block text-xs sm:text-sm font-bold text-bark-900">18. Beskriv trädets habitatsvärden i generella termer?</label>
             <textarea id="q18_text" rows="2" placeholder="T.ex. Rik mulmdepå, solbelyst död ved och grov sprickbark..." class="w-full bg-white border border-bark-300 rounded-xl px-3 py-2"></textarea>
-            <div class="text-xs font-semibold text-bark-700">Klassificering av habitatsvärden:</div>
+            <div class="text-xs font-semibold text-bark-700">Hur skulle du klassificera trädets habitatvärden?</div>
             <div id="q18_scale" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
           </div>
 
@@ -672,7 +672,7 @@
           <div class="space-y-2 pt-4 border-t border-bark-200">
             <label for="q19_text" class="block text-xs sm:text-sm font-bold text-bark-900">19. Finns höga landskapliga värden kopplade till trädet? I så fall vilka?</label>
             <textarea id="q19_text" rows="2" placeholder="T.ex. Solitär jätteek i öppet kulturlandskap med lång kontinuitet..." class="w-full bg-white border border-bark-300 rounded-xl px-3 py-2"></textarea>
-            <div class="text-xs font-semibold text-bark-700">Klassificering av landskapliga värden:</div>
+            <div class="text-xs font-semibold text-bark-700">Hur skulle du klassificera de landskapliga värdena?</div>
             <div id="q19_scale" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
           </div>
 
@@ -680,7 +680,7 @@
           <div class="space-y-2 pt-4 border-t border-bark-200">
             <label for="q20_text" class="block text-xs sm:text-sm font-bold text-bark-900">20. Vilka faktorer, om sådana finns, utgör ett hot mot trädet?</label>
             <textarea id="q20_text" rows="2" placeholder="T.ex. Igenväxning av gran/sly, markkompaktering eller avverkning..." class="w-full bg-white border border-bark-300 rounded-xl px-3 py-2"></textarea>
-            <div class="text-xs font-semibold text-bark-700">Klassificering av hot:</div>
+            <div class="text-xs font-semibold text-bark-700">Hur skulle du klassificera dessa hot?</div>
             <div id="q20_scale" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
           </div>
         </section>
@@ -927,9 +927,9 @@
 
       /* ---------------- DATAKONSTANTER (EXAKT VETREE) ---------------- */
       const MILJO_OPTIONS = [
-        'Betesmark', 'f.d. hagmark', 'Häck/rad', 'Kyrkogård',
-        'Trädgård', 'Bete/hage', 'f.d. inägomark', 'Park',
-        'Plantering', 'Vägmark', 'Stadsmiljö', 'Allé', 'Skog'
+        'Betesmark', 'Trädgård', 'Åker', 'Skog',
+        'Kyrkogård', 'Plantering', 'Park', 'Vägmark',
+        'Häck/rad', 'Allé', 'f.d. inägomark'
       ];
 
       const TRADSLAG_OPTIONS = [
@@ -939,8 +939,8 @@
       ];
 
       const OMKRETS_OPTIONS = [
-        'under 250 cm', '251–300 cm', '301–350 cm',
-        '351–400 cm', '401–600 cm', 'över 601 cm'
+        'under 250 cm', '251-300 cm', '301-350 cm',
+        '351-400 cm', '401-600 cm', 'över 601 cm'
       ];
 
       const TRADFORM_OPTIONS = [
@@ -1693,7 +1693,7 @@
             sweref_e: String(sw.e),
             what3words: '///ekarna.skogen.kronan'
           },
-          q4_miljo: ['Betesmark', 'f.d. hagmark'],
+          q4_miljo: ['Betesmark', 'Trädgård'],
           q4_annat: '',
           q5_tradslag: 'Ek',
           q5_annat: '',
@@ -1900,7 +1900,7 @@
                     '<div style="font-weight:800;font-size:7pt;">ÖVRIG INFORMATION</div>' +
 
                     '<div style="margin-top:1.5px;">' +
-                      '<div style="font-weight:700;font-size:7pt;">18 Beskriv trädets habitatsvärden i generella termer:</div>' +
+                      '<div style="font-weight:700;font-size:7pt;">18 Beskriv trädets habitatsvärden i generella termer?</div>' +
                         '<div style="border:1px solid #000;min-height:6mm;font-size:7pt;font-style:italic;padding:1px 2px;">' + escapeHtml(data.q18_text) + '</div>' +
                         '<div style="display:flex;justify-content:space-between;font-size:6.8pt;margin-top:1px;"><span>Hur skulle du klassificera trädets habitatvärden?</span><span>' +
                         SCALE_OPTIONS.map(function (s) { return boxMark(data.q18_klass === s, s); }).join('') +
